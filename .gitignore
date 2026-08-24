@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Production build output
+dist/
+build/
+
+# Secret Environment Variables (NEVER UPLOAD TO GITHUB)
+.env
+.env.local
+.env.production
+
+# IDE & OS scratch files
+.DS_Store
+.vscode/
+.idea/
+*.log
