@@ -1,11 +1,24 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import { Provider } from 'react-redux';
 import App from './App.jsx';
+import { store } from './store/store';
+import { ExamProvider } from './context/ExamContext';
+import { UserProvider } from './context/UserContext';
+import { ThemeProvider } from './context/ThemeContext';
 import './index.css';
 
-// Entry point for React DOM rendering
+// Entry point for React DOM rendering (Redux store + contexts wrap the app)
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <App />
+    <Provider store={store}>
+      <ExamProvider>
+        <UserProvider>
+          <ThemeProvider>
+            <App />
+          </ThemeProvider>
+        </UserProvider>
+      </ExamProvider>
+    </Provider>
   </React.StrictMode>
 );

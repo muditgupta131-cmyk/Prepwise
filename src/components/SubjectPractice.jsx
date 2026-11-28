@@ -4,18 +4,12 @@ import { subjectQuizzes } from '../data/subjectQuizzes';
 import Button from './Button';
 
 // Simple Subject Practice Component
-function SubjectPractice({ setQuizQuestions, setUserAnswers, setScore }) {
+function SubjectPractice() {
   const navigate = useNavigate();
 
-  // Function to handle subject selection
+  // Open the subject's detail page (dynamic route /subjects/:subjectId)
   const handleSelectSubject = (key) => {
-    const selected = subjectQuizzes[key];
-    if (selected) {
-      setQuizQuestions(selected.questions);
-      setUserAnswers({});
-      setScore(0);
-      navigate('/quiz');
-    }
+    navigate(`/subjects/${key}`);
   };
 
   return (

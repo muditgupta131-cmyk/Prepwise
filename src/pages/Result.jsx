@@ -1,9 +1,11 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 import Button from '../components/Button';
 
 // Result Page Component
-function Result({ questions, userAnswers, score }) {
+function Result() {
+  const { questions, userAnswers, score } = useSelector((state) => state.quiz);
   const navigate = useNavigate();
 
   // If no questions exist (e.g. direct page refresh/access), redirect to subjects or generate page
