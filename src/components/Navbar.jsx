@@ -1,8 +1,15 @@
 import React from 'react';
 import { Link, NavLink } from 'react-router-dom';
+import { useExams } from '../context/ExamContext';
+import { useUser } from '../context/UserContext';
+import { useTheme } from '../context/ThemeContext';
 
 // Navbar component with custom Academic PrepWise SVG Logo & NavLinks
 function Navbar() {
+  const { upcomingTests } = useExams();
+  const { name } = useUser();
+  const { theme, setTheme } = useTheme();
+
   return (
     <header className="navbar-header">
       <div className="navbar-container">
@@ -76,7 +83,7 @@ function Navbar() {
             to="/calendar"
             className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
           >
-            Exam Calendar
+            Exam Calendar ({upcomingTests.length})
           </NavLink>
           <NavLink
             to="/about"
@@ -84,6 +91,19 @@ function Navbar() {
           >
             About
           </NavLink>
+          <NavLink
+            to="/dashboard"
+            className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+          >
+            {name ? `Hi, ${name}` : 'Dashboard'}
+          </NavLink>
+          <button
+            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            className="nav-link"
+            aria-label="Toggle dark/light theme"
+          >
+            {theme === 'dark' ? '☀️' : '🌙'}
+          </button>
         </nav>
       </div>
     </header>

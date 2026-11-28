@@ -1,11 +1,15 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
 import FileUpload from '../components/FileUpload';
 import Button from '../components/Button';
 import { sampleQuiz } from '../data/sampleQuiz';
+import { startQuiz } from '../store/quizSlice';
+
+const MAX_FILE_SIZE = 15 * 1024 * 1024; // 15MB, same limit shown in FileUpload
 
 // GenerateQuiz Page Component
-function GenerateQuiz({ setQuizQuestions, setUserAnswers, setScore }) {
+function GenerateQuiz() {
   // Local component state
   const [selectedFile, setSelectedFile] = useState(null);
   const [numQuestions, setNumQuestions] = useState(5);
@@ -13,11 +17,15 @@ function GenerateQuiz({ setQuizQuestions, setUserAnswers, setScore }) {
   const [errorMessage, setErrorMessage] = useState('');
 
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   // Handle file input change
   const handleFileSelect = (event) => {
     const file = event.target.files[0];
-    if (file) {
+    if (file && file.size > MAX_FILE_SIZE) {
+      setSelectedFile(null);
+      setErrorMessage('File is too large. Please upload a file under 15MB.');
+    } else if (file) {
       setSelectedFile(file);
       setErrorMessage('');
     }
@@ -54,9 +62,7 @@ function GenerateQuiz({ setQuizQuestions, setUserAnswers, setScore }) {
       const data = await response.json();
 
       if (response.ok && data.success && Array.isArray(data.questions)) {
-        setQuizQuestions(data.questions);
-        setUserAnswers({});
-        setScore(0);
+        dispatch(startQuiz(data.questions));
         setIsLoading(false);
         navigate('/quiz');
       } else {
@@ -74,9 +80,7 @@ function GenerateQuiz({ setQuizQuestions, setUserAnswers, setScore }) {
   const handleUseSampleQuiz = (e) => {
     if (e && e.preventDefault) e.preventDefault();
     const questionsToUse = sampleQuiz.slice(0, numQuestions);
-    setQuizQuestions(questionsToUse);
-    setUserAnswers({});
-    setScore(0);
+    dispatch(startQuiz(questionsToUse));
     navigate('/quiz');
   };
 

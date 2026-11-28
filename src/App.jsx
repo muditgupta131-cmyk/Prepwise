@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Navbar from './components/Navbar';
+import Layout from './components/Layout';
 import Home from './pages/Home';
 import GenerateQuiz from './pages/GenerateQuiz';
 import Quiz from './pages/Quiz';
@@ -8,85 +8,34 @@ import Result from './pages/Result';
 import About from './pages/About';
 import CalendarPage from './pages/CalendarPage';
 import SubjectPracticePage from './pages/SubjectPracticePage';
+import SubjectDetail from './pages/SubjectDetail';
+import NotFound from './pages/NotFound';
+import Dashboard, { DashboardProfile, DashboardStats } from './pages/Dashboard';
 import './App.css';
 
 function App() {
-  // Shared Application State using useState
-  const [quizQuestions, setQuizQuestions] = useState([]);
-  const [userAnswers, setUserAnswers] = useState({});
-  const [score, setScore] = useState(0);
-
+  // Quiz state lives in the Redux store, so no props are passed to pages
   return (
     <Router>
-      <div className="app-container">
-        {/* Navigation Bar */}
-        <Navbar />
-
-        {/* Main Content View Container */}
-        <main className="main-content">
-          <Routes>
-            <Route
-              path="/"
-              element={
-                <Home
-                  setQuizQuestions={setQuizQuestions}
-                  setUserAnswers={setUserAnswers}
-                  setScore={setScore}
-                />
-              }
-            />
-            <Route
-              path="/generate"
-              element={
-                <GenerateQuiz
-                  setQuizQuestions={setQuizQuestions}
-                  setUserAnswers={setUserAnswers}
-                  setScore={setScore}
-                />
-              }
-            />
-            <Route
-              path="/subjects"
-              element={
-                <SubjectPracticePage
-                  setQuizQuestions={setQuizQuestions}
-                  setUserAnswers={setUserAnswers}
-                  setScore={setScore}
-                />
-              }
-            />
-            <Route
-              path="/quiz"
-              element={
-                <Quiz
-                  questions={quizQuestions}
-                  setUserAnswers={setUserAnswers}
-                  setScore={setScore}
-                />
-              }
-            />
-            <Route
-              path="/result"
-              element={
-                <Result
-                  questions={quizQuestions}
-                  userAnswers={userAnswers}
-                  score={score}
-                />
-              }
-            />
-            <Route path="/calendar" element={<CalendarPage />} />
-            <Route path="/about" element={<About />} />
-          </Routes>
-        </main>
-
-        {/* Footer */}
-        <footer className="footer">
-          <div className="footer-container">
-            <p>© {new Date().getFullYear()} PrepWise. Built with React & AI Engine for College Group Project.</p>
-          </div>
-        </footer>
-      </div>
+      <Routes>
+        {/* Nested routes share the Layout (Navbar + Footer) via <Outlet /> */}
+        <Route path="/" element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="generate" element={<GenerateQuiz />} />
+          <Route path="subjects" element={<SubjectPracticePage />} />
+          <Route path="subjects/:subjectId" element={<SubjectDetail />} />
+          <Route path="quiz" element={<Quiz />} />
+          <Route path="result" element={<Result />} />
+          <Route path="calendar" element={<CalendarPage />} />
+          <Route path="about" element={<About />} />
+          {/* Second level of nesting: Dashboard tabs render in Dashboard's <Outlet /> */}
+          <Route path="dashboard" element={<Dashboard />}>
+            <Route index element={<DashboardProfile />} />
+            <Route path="stats" element={<DashboardStats />} />
+          </Route>
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
     </Router>
   );
 }

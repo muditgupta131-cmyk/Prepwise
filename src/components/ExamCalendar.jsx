@@ -1,41 +1,43 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Button from './Button';
+import { useExams } from '../context/ExamContext';
+
+// Validate the add-exam form; returns an object of field -> error message
+function validateExam({ title, date }) {
+  const errors = {};
+  const today = new Date().toISOString().slice(0, 10);
+  if (title.trim().length < 3) errors.title = 'Exam name must be at least 3 characters.';
+  if (!date) errors.date = 'Please pick an exam date.';
+  else if (date < today) errors.date = 'Exam date cannot be in the past.';
+  return errors;
+}
 
 // Exam Calendar Component with Permanent Yellow Border Cards (No Subject Tag)
 function ExamCalendar() {
   const navigate = useNavigate();
 
-  // State to store list of upcoming tests
-  const [upcomingTests, setUpcomingTests] = useState([
-    { id: 1, title: 'Web Development & React Viva', date: '2026-08-25' },
-    { id: 2, title: 'Database Systems Midterm', date: '2026-08-28' },
-    { id: 3, title: 'Operating Systems Quiz', date: '2026-09-02' }
-  ]);
+  // Exams list comes from ExamContext so the Navbar count stays in sync
+  const { upcomingTests, addTest, deleteTest } = useExams();
 
-  // State for form inputs
-  const [title, setTitle] = useState('');
-  const [date, setDate] = useState('');
+  // Controlled form: one state object for all fields + validation errors
+  const [form, setForm] = useState({ title: '', date: '' });
+  const [errors, setErrors] = useState({});
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+    setErrors({ ...errors, [e.target.name]: undefined });
+  };
 
   // Handle adding a new test to the list
   const handleAddTest = (e) => {
     e.preventDefault();
-    if (!title || !date) return;
+    const validationErrors = validateExam(form);
+    setErrors(validationErrors);
+    if (Object.keys(validationErrors).length > 0) return;
 
-    const newTest = {
-      id: Date.now(),
-      title: title,
-      date: date
-    };
-
-    setUpcomingTests([...upcomingTests, newTest]);
-    setTitle('');
-    setDate('');
-  };
-
-  // Handle deleting a test from the list
-  const handleDeleteTest = (idToDelete) => {
-    setUpcomingTests(upcomingTests.filter((t) => t.id !== idToDelete));
+    addTest(form.title.trim(), form.date);
+    setForm({ title: '', date: '' });
   };
 
   return (
@@ -49,24 +51,32 @@ function ExamCalendar() {
       {/* Container Div on top of listed exams for Add Test Form */}
       <div className="add-test-box">
         <h3 className="form-box-title">Add New Upcoming Exam</h3>
-        <form onSubmit={handleAddTest} className="simple-test-form">
+        <form onSubmit={handleAddTest} className="simple-test-form" noValidate>
           <input
             type="text"
+            name="title"
             placeholder="Exam Name (e.g. React Viva)"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
+            value={form.title}
+            onChange={handleChange}
             className="count-select"
-            required
+            aria-invalid={!!errors.title}
           />
           <input
             type="date"
-            value={date}
-            onChange={(e) => setDate(e.target.value)}
+            name="date"
+            value={form.date}
+            onChange={handleChange}
             className="count-select"
-            required
+            aria-invalid={!!errors.date}
           />
           <Button text="Add Exam +" type="submit" variant="primary" />
         </form>
+        {(errors.title || errors.date) && (
+          <div className="alert-box error" role="alert">
+            <span className="alert-icon">⚠️</span>
+            <span>{errors.title || errors.date}</span>
+          </div>
+        )}
       </div>
 
       {/* Render list of test cards using .map() */}
@@ -76,7 +86,7 @@ function ExamCalendar() {
             <div className="test-card-header">
               <span className="test-date-badge">📅 {test.date}</span>
               <button
-                onClick={() => handleDeleteTest(test.id)}
+                onClick={() => deleteTest(test.id)}
                 className="delete-test-btn"
                 title="Remove Test"
               >

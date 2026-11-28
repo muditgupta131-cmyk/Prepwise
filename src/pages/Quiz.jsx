@@ -1,10 +1,14 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useSelector, useDispatch } from 'react-redux';
+import { submitQuiz } from '../store/quizSlice';
 import QuestionCard from '../components/QuestionCard';
 import Button from '../components/Button';
 
 // Quiz Page Component (displays 1 question at a time)
-function Quiz({ questions, setUserAnswers, setScore }) {
+function Quiz() {
+  const questions = useSelector((state) => state.quiz.questions);
+  const dispatch = useDispatch();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState({});
 
@@ -52,21 +56,9 @@ function Quiz({ questions, setUserAnswers, setScore }) {
     }
   };
 
-  // Calculate score and submit quiz
+  // Submit answers to the Redux store (score is calculated in the reducer)
   const handleSubmitQuiz = () => {
-    let calculatedScore = 0;
-
-    // Loop through questions to check correct answers
-    questions.forEach((q, index) => {
-      const userAnswer = selectedAnswers[index];
-      if (userAnswer === q.answer) {
-        calculatedScore += 1;
-      }
-    });
-
-    // Save user answers & score to parent App state
-    setUserAnswers(selectedAnswers);
-    setScore(calculatedScore);
+    dispatch(submitQuiz(selectedAnswers));
 
     // Navigate to Result page
     navigate('/result');

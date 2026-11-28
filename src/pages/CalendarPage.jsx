@@ -12,7 +12,7 @@ function CalendarPage() {
         </p>
       </div>
 
-      {/* Render standalone ExamCalendar component */}
+
       <ExamCalendar />
     </div>
   );
