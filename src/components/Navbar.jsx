@@ -9,12 +9,12 @@ import { daysUntil } from '../data/quizHistory';
 const CLAY = 'shadow-[-3px_-3px_8px_rgb(var(--hl)/calc(0.9*var(--hl-a))),3px_3px_8px_rgb(var(--sh)/0.6)]';
 
 const links = [
-  { to: '/', label: 'Home', end: true },
-  { to: '/generate', label: 'Generate Quiz' },
-  { to: '/subjects', label: 'Subjects' },
-  { to: '/dashboard', label: 'Dashboard' },
-  { to: '/calendar', label: 'Calendar' },
-  { to: '/about', label: 'About' },
+  { to: '/', label: 'Home', short: 'Home', icon: 'home', end: true },
+  { to: '/generate', label: 'Generate Quiz', short: 'Generate', icon: 'auto_awesome' },
+  { to: '/subjects', label: 'Subjects', short: 'Subjects', icon: 'menu_book' },
+  { to: '/dashboard', label: 'Dashboard', short: 'Profile', icon: 'person' },
+  { to: '/calendar', label: 'Calendar', short: 'Calendar', icon: 'calendar_month' },
+  { to: '/about', label: 'About', short: 'About', icon: 'info' },
 ];
 
 // Navbar: frosted clay header from the Stitch design
@@ -25,6 +25,7 @@ function Navbar() {
   const soon = upcomingTests.filter((t) => daysUntil(t.date) >= 0).length;
 
   return (
+    <>
     <header className="stitch sticky top-0 z-50 w-full px-gutter-mobile md:px-margin pt-space-sm">
       <div className="max-w-[1280px] mx-auto min-h-20 bg-surface/85 backdrop-blur-xl rounded-lg shadow-[-6px_-6px_14px_rgb(var(--hl)/calc(0.9*var(--hl-a))),6px_6px_16px_rgb(var(--sh)/0.7)] px-gutter py-space-sm flex flex-wrap items-center justify-between gap-space-sm">
         <Link to="/" className="flex items-center gap-space-sm">
@@ -33,8 +34,8 @@ function Navbar() {
           <span className="font-label-sm text-label-sm bg-primary-container text-on-primary-container px-space-xs py-0.5 rounded-full shadow-[0_0_10px_rgba(16,185,129,0.5)]">AI</span>
         </Link>
 
-        {/* Stitch hides this below xl; we scroll it instead so links stay reachable on phones */}
-        <nav className="order-last xl:order-none w-full xl:w-auto flex items-center gap-space-xs overflow-x-auto bg-surface-container-low p-1.5 rounded-full shadow-[inset_3px_3px_6px_rgb(var(--sh)/0.5),inset_-3px_-3px_6px_rgb(var(--hl)/calc(0.8*var(--hl-a)))]">
+        {/* Desktop/tablet pills; phones get the bottom tab bar below */}
+        <nav aria-label="Main" className="hidden md:flex order-last xl:order-none w-full xl:w-auto items-center gap-space-xs overflow-x-auto bg-surface-container-low p-1.5 rounded-full shadow-[inset_3px_3px_6px_rgb(var(--sh)/0.5),inset_-3px_-3px_6px_rgb(var(--hl)/calc(0.8*var(--hl-a)))]">
           {links.map(({ to, label, end }) => (
             <NavLink
               key={to}
@@ -79,6 +80,39 @@ function Navbar() {
         </div>
       </div>
     </header>
+
+    {/* Phone navigation: fixed bottom tab bar (thumb-reachable, all 6 sections visible) */}
+    <nav
+      aria-label="Main"
+      className="stitch md:hidden fixed bottom-0 inset-x-0 z-40 bg-surface/95 backdrop-blur-xl border-t border-outline-variant/40 shadow-[0_-6px_16px_rgb(var(--sh)/0.35)] pb-[env(safe-area-inset-bottom)]"
+    >
+      <div className="grid grid-cols-6">
+        {links.map(({ to, short, icon, end }) => (
+          <NavLink
+            key={to}
+            to={to}
+            end={end}
+            className={({ isActive }) =>
+              'flex flex-col items-center justify-center gap-0.5 min-h-[56px] py-1.5 font-label-sm text-[10px] tracking-normal transition-colors ' +
+              (isActive ? 'text-secondary font-extrabold' : 'text-on-surface-variant')
+            }
+          >
+            {({ isActive }) => (
+              <>
+                <span
+                  className={`material-symbols-outlined text-[22px] px-3 rounded-full transition-colors ${isActive ? 'bg-secondary-fixed' : ''}`}
+                  style={isActive ? { fontVariationSettings: "'FILL' 1" } : undefined}
+                >
+                  {icon}
+                </span>
+                {short}
+              </>
+            )}
+          </NavLink>
+        ))}
+      </div>
+    </nav>
+    </>
   );
 }
 
