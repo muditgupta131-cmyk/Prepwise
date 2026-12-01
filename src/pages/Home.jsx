@@ -52,12 +52,12 @@ function Home() {
 {/* CTA Cluster */}
 <div className="flex flex-wrap items-center gap-space-md pt-space-xs">
 {/* Primary Tactile Extruded Button */}
-<button onClick={() => navigate('/generate')} className="group relative px-space-xl py-4 rounded-full bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center gap-space-sm shadow-[0_6px_0_#005236,-4px_-4px_10px_rgb(var(--hl)/calc(0.9*var(--hl-a))),4px_8px_16px_rgba(16,185,129,0.35)] hover:-translate-y-0.5 active:translate-y-1 active:shadow-[0_2px_0_#005236,inset_0_2px_4px_rgba(0,0,0,0.2)] transition-all cursor-pointer" id="cta-generate-btn" type="button">
+<button onClick={() => navigate('/generate')} className="w-full sm:w-auto justify-center group relative px-space-xl py-4 rounded-full bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center gap-space-sm shadow-[0_6px_0_#005236,-4px_-4px_10px_rgb(var(--hl)/calc(0.9*var(--hl-a))),4px_8px_16px_rgba(16,185,129,0.35)] hover:-translate-y-0.5 active:translate-y-1 active:shadow-[0_2px_0_#005236,inset_0_2px_4px_rgba(0,0,0,0.2)] transition-all cursor-pointer" id="cta-generate-btn" type="button">
 <span className="material-symbols-outlined text-[22px] group-hover:rotate-12 transition-transform">bolt</span>
 <span>⚡ Generate a Quiz</span>
 </button>
 {/* Secondary Tactile Soft Button */}
-<button onClick={() => navigate('/subjects')} className="px-space-lg py-4 rounded-full bg-surface text-on-surface font-label-lg text-label-lg flex items-center gap-space-sm shadow-[-4px_-4px_10px_rgb(var(--hl)/calc(0.9*var(--hl-a))),4px_4px_10px_rgb(var(--sh)/0.7)] hover:text-secondary active:shadow-[inset_3px_3px_6px_rgb(var(--sh)/0.6),inset_-3px_-3px_6px_rgb(var(--hl)/calc(0.85*var(--hl-a)))] transition-all cursor-pointer" type="button">
+<button onClick={() => navigate('/subjects')} className="w-full sm:w-auto justify-center px-space-lg py-4 rounded-full bg-surface text-on-surface font-label-lg text-label-lg flex items-center gap-space-sm shadow-[-4px_-4px_10px_rgb(var(--hl)/calc(0.9*var(--hl-a))),4px_4px_10px_rgb(var(--sh)/0.7)] hover:text-secondary active:shadow-[inset_3px_3px_6px_rgb(var(--sh)/0.6),inset_-3px_-3px_6px_rgb(var(--hl)/calc(0.85*var(--hl-a)))] transition-all cursor-pointer" type="button">
 <span className="material-symbols-outlined text-[20px] text-secondary">menu_book</span>
 <span>📚 Practice by Subject</span>
 </button>
@@ -89,7 +89,7 @@ function Home() {
 <span className="font-label-sm text-label-sm text-outline leading-tight mt-0.5">{heroSubject.category}</span>
 </div>
 </div>
-<span className="px-space-sm py-1 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm font-bold flex items-center gap-1 shadow-[inset_1px_1px_3px_rgba(16,185,129,0.2)]">
+<span className="shrink-0 whitespace-nowrap px-space-sm py-1 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm font-bold flex items-center gap-1 shadow-[inset_1px_1px_3px_rgba(16,185,129,0.2)]">
 <span className="material-symbols-outlined text-[14px]">quiz</span> {heroSubject.questions.length} Qs
             </span>
 </div>
@@ -154,43 +154,43 @@ return (
 <div className="mt-space-xl pt-space-lg">
 <div className="grid grid-cols-2 md:grid-cols-4 gap-space-md">
 {/* Metric 1 */}
-<div className="p-space-md rounded bg-surface shadow-[-4px_-4px_10px_rgb(var(--hl)/calc(0.9*var(--hl-a))),4px_4px_10px_rgb(var(--sh)/0.6)] flex items-center gap-space-sm transition-transform hover:-translate-y-0.5">
+<div className="p-space-md rounded bg-surface shadow-[-4px_-4px_10px_rgb(var(--hl)/calc(0.9*var(--hl-a))),4px_4px_10px_rgb(var(--sh)/0.6)] flex flex-col items-start sm:flex-row sm:items-center gap-space-sm transition-transform hover:-translate-y-0.5">
 <div className="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed shadow-[-2px_-2px_5px_rgb(var(--hl)/calc(0.8*var(--hl-a))),2px_2px_5px_rgb(var(--sh)/0.5)]">
 <span className="material-symbols-outlined text-[24px]">local_fire_department</span>
 </div>
 <div className="flex flex-col min-w-0">
-<span className="font-headline-md text-headline-md text-on-surface font-extrabold leading-tight">{stats.streak} {stats.streak === 1 ? 'Day' : 'Days'}</span>
-<span className="font-label-sm text-label-sm text-outline truncate">Daily Quiz Streak</span>
+<span className="font-headline-md text-headline-sm sm:text-headline-md text-on-surface font-extrabold leading-tight">{stats.streak} {stats.streak === 1 ? 'Day' : 'Days'}</span>
+<span className="font-label-sm text-label-sm text-outline leading-tight">Daily Quiz Streak</span>
 </div>
 </div>
 {/* Metric 2 */}
-<div className="p-space-md rounded bg-surface shadow-[-4px_-4px_10px_rgb(var(--hl)/calc(0.9*var(--hl-a))),4px_4px_10px_rgb(var(--sh)/0.6)] flex items-center gap-space-sm transition-transform hover:-translate-y-0.5">
+<div className="p-space-md rounded bg-surface shadow-[-4px_-4px_10px_rgb(var(--hl)/calc(0.9*var(--hl-a))),4px_4px_10px_rgb(var(--sh)/0.6)] flex flex-col items-start sm:flex-row sm:items-center gap-space-sm transition-transform hover:-translate-y-0.5">
 <div className="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed shadow-[-2px_-2px_5px_rgb(var(--hl)/calc(0.8*var(--hl-a))),2px_2px_5px_rgb(var(--sh)/0.5)]">
 <span className="material-symbols-outlined text-[24px]">track_changes</span>
 </div>
 <div className="flex flex-col min-w-0">
-<span className="font-headline-md text-headline-md text-on-surface font-extrabold leading-tight">{avgText}</span>
-<span className="font-label-sm text-label-sm text-outline truncate">Avg Score (All Quizzes)</span>
+<span className="font-headline-md text-headline-sm sm:text-headline-md text-on-surface font-extrabold leading-tight">{avgText}</span>
+<span className="font-label-sm text-label-sm text-outline leading-tight">Avg Score (All Quizzes)</span>
 </div>
 </div>
 {/* Metric 3 */}
-<div className="p-space-md rounded bg-surface shadow-[-4px_-4px_10px_rgb(var(--hl)/calc(0.9*var(--hl-a))),4px_4px_10px_rgb(var(--sh)/0.6)] flex items-center gap-space-sm transition-transform hover:-translate-y-0.5">
+<div className="p-space-md rounded bg-surface shadow-[-4px_-4px_10px_rgb(var(--hl)/calc(0.9*var(--hl-a))),4px_4px_10px_rgb(var(--sh)/0.6)] flex flex-col items-start sm:flex-row sm:items-center gap-space-sm transition-transform hover:-translate-y-0.5">
 <div className="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed shadow-[-2px_-2px_5px_rgb(var(--hl)/calc(0.8*var(--hl-a))),2px_2px_5px_rgb(var(--sh)/0.5)]">
 <span className="material-symbols-outlined text-[24px]">verified</span>
 </div>
 <div className="flex flex-col min-w-0">
-<span className="font-headline-md text-headline-md text-on-surface font-extrabold leading-tight">{stats.count} {stats.count === 1 ? 'Quiz' : 'Quizzes'}</span>
-<span className="font-label-sm text-label-sm text-outline truncate">Completed on This Device</span>
+<span className="font-headline-md text-headline-sm sm:text-headline-md text-on-surface font-extrabold leading-tight">{stats.count} {stats.count === 1 ? 'Quiz' : 'Quizzes'}</span>
+<span className="font-label-sm text-label-sm text-outline leading-tight">Completed on This Device</span>
 </div>
 </div>
 {/* Metric 4 */}
-<div className="p-space-md rounded bg-surface shadow-[-4px_-4px_10px_rgb(var(--hl)/calc(0.9*var(--hl-a))),4px_4px_10px_rgb(var(--sh)/0.6)] flex items-center gap-space-sm transition-transform hover:-translate-y-0.5">
+<div className="p-space-md rounded bg-surface shadow-[-4px_-4px_10px_rgb(var(--hl)/calc(0.9*var(--hl-a))),4px_4px_10px_rgb(var(--sh)/0.6)] flex flex-col items-start sm:flex-row sm:items-center gap-space-sm transition-transform hover:-translate-y-0.5">
 <div className="w-12 h-12 rounded-full bg-error-container flex items-center justify-center text-on-error-container shadow-[-2px_-2px_5px_rgb(var(--hl)/calc(0.8*var(--hl-a))),2px_2px_5px_rgb(var(--sh)/0.5)]">
 <span className="material-symbols-outlined text-[24px]">hourglass_top</span>
 </div>
 <div className="flex flex-col min-w-0">
-<span className="font-headline-md text-headline-md text-error font-extrabold leading-tight">{nextExam ? (nextExam.days === 0 ? 'Today' : `${nextExam.days} ${nextExam.days === 1 ? 'Day' : 'Days'}`) : 'None'}</span>
-<span className="font-label-sm text-label-sm text-outline truncate" title={nextExam?.title}>{nextExam ? nextExam.title : 'No upcoming exams'}</span>
+<span className="font-headline-md text-headline-sm sm:text-headline-md text-error font-extrabold leading-tight">{nextExam ? (nextExam.days === 0 ? 'Today' : `${nextExam.days} ${nextExam.days === 1 ? 'Day' : 'Days'}`) : 'None'}</span>
+<span className="font-label-sm text-label-sm text-outline leading-tight" title={nextExam?.title}>{nextExam ? nextExam.title : 'No upcoming exams'}</span>
 </div>
 </div>
 </div>

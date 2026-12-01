@@ -13,7 +13,7 @@ const footerLinks = [
 // Shared page layout from the Stitch design: Navbar + current child route (Outlet) + Footer
 function Layout() {
   return (
-    <div className="app-container min-h-screen flex flex-col bg-background text-on-surface font-body-md">
+    <div className="app-container min-h-screen flex flex-col pb-[calc(56px+env(safe-area-inset-bottom))] md:pb-0 bg-background text-on-surface font-body-md">
       <Navbar />
 
       <main className="flex-1 w-full max-w-[1280px] mx-auto px-gutter-mobile md:px-margin py-space-lg">
@@ -38,7 +38,7 @@ function Layout() {
               ))}
             </nav>
           </div>
-          <div className="pt-space-md flex flex-col sm:flex-row items-center justify-between text-on-surface-variant font-label-sm text-label-sm gap-space-sm">
+          <div className="pt-space-md flex flex-col sm:flex-row items-center justify-between text-center sm:text-left text-on-surface-variant font-label-sm text-label-sm gap-space-sm">
             <p>© PrepWise. Built with React &amp; AI Engine for College Group Project.</p>
             <p className="text-outline">Tactile AI Learning Operating System</p>
           </div>

@@ -229,3 +229,6 @@ input:focus, select:focus {
 @media (prefers-reduced-motion: reduce) {
   .btn, .subject-card, .feature-card, .usecase-card, .test-card, .step-card, .option-card { transition: none; }
 }
+
+/* Dashboard name field: label above the input so it fits phone widths */
+.count-label { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem; font-weight: 700; }
