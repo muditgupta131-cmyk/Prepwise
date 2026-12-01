@@ -12,6 +12,7 @@ import SubjectDetail from './pages/SubjectDetail';
 import NotFound from './pages/NotFound';
 import Dashboard, { DashboardProfile, DashboardStats } from './pages/Dashboard';
 import './App.css';
+import './styles/stitch.css';
 
 function App() {
   // Quiz state lives in the Redux store, so no props are passed to pages
