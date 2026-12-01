@@ -43,9 +43,9 @@ export function DashboardProfile() {
 
 // /dashboard/stats — last submitted quiz from the Redux store
 export function DashboardStats() {
-  const { questions, userAnswers, score } = useSelector((state) => state.quiz);
+  const { questions, score, submitted } = useSelector((state) => state.quiz);
 
-  if (Object.keys(userAnswers).length === 0) return <p>No quiz submitted yet.</p>;
+  if (!submitted) return <p>No quiz submitted yet.</p>;
   return <p>Last quiz score: {score} / {questions.length}</p>;
 }
 

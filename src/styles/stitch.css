@@ -1,0 +1,231 @@
+/* Stitch "Tactile Gamified Study" skin — see DESIGN.md. Loaded after App.css so it re-skins its classes. */
+
+:root {
+  /* Stitch tokens */
+  --emerald: #10b981;
+  --emerald-lip: #059669;
+  --indigo: #6366f1;
+  --indigo-lip: #4f46e5;
+  --amber: #f59e0b;
+  --coral: #f43f5e;
+  --surface: #f8f9ff;
+  --surface-low: #eff4ff;
+  --surface-card: #f8fafc;
+  --well: #e2e8f0;
+  --correct-tint: #ecfdf5;
+  --incorrect-tint: #fff1f2;
+
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  --clay: -6px -6px 14px rgba(255, 255, 255, 0.9), 6px 6px 16px rgba(203, 213, 225, 0.7);
+  --clay-float: -8px -8px 20px rgba(255, 255, 255, 1), 8px 12px 24px rgba(203, 213, 225, 0.85);
+  --clay-inset: inset 4px 4px 8px rgba(203, 213, 225, 0.7), inset -4px -4px 8px rgba(255, 255, 255, 0.9);
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.6);
+
+  /* Existing App.css variables, remapped */
+  --bg: var(--surface);
+  --card: var(--surface-card);
+  --border: #bbcabf;
+  --text: #0b1c30;
+  --muted: #3c4a42;
+  --primary: #4648d4;
+  --green: #006c49;
+  --red: #ba1a1a;
+}
+
+/* Dark mode: derived, not in Stitch. Same structure, dark clay. */
+:root[data-theme='dark'] {
+  --surface: #0f172a;
+  --surface-low: #1e293b;
+  --surface-card: #1a2335;
+  --well: #0b1222;
+  --correct-tint: rgba(16, 185, 129, 0.15);
+  --incorrect-tint: rgba(244, 63, 94, 0.15);
+  --clay: -5px -5px 12px rgba(255, 255, 255, 0.04), 6px 6px 16px rgba(0, 0, 0, 0.55);
+  --clay-float: -6px -6px 16px rgba(255, 255, 255, 0.06), 8px 12px 24px rgba(0, 0, 0, 0.65);
+  --clay-inset: inset 4px 4px 8px rgba(0, 0, 0, 0.5), inset -3px -3px 6px rgba(255, 255, 255, 0.04);
+  --glass-bg: rgba(15, 23, 42, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --border: #334155;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --primary: #a5b4fc;
+  --green: #4edea3;
+  --red: #fb7185;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .navbar-logo, .stat-number, .score-number, .stat-value {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.08; font-weight: 800; }
+h2 { font-size: clamp(28px, 4vw, 36px); line-height: 1.17; font-weight: 700; }
+h3 { font-size: 20px; line-height: 26px; font-weight: 600; }
+.stat-number, .score-number, .stat-value { font-variant-numeric: tabular-nums; }
+
+.main-content { max-width: 1280px; padding: 1.5rem 1.25rem 2.5rem; }
+@media (min-width: 640px) { .main-content { padding-inline: 2rem; } }
+
+/* Navbar: frosted glass bar + inset link track */
+.navbar-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border: 0;
+  padding: 0.5rem 1.25rem 0;
+}
+.navbar-container {
+  max-width: 1280px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: 2rem;
+  box-shadow: var(--clay);
+  padding: 0.75rem 1.5rem;
+}
+.navbar-logo { font-weight: 800; font-size: 20px; }
+.navbar-links {
+  background: var(--surface-low);
+  box-shadow: var(--clay-inset);
+  border-radius: 9999px;
+  padding: 0.375rem;
+}
+.nav-link {
+  border-radius: 9999px;
+  padding: 0.25rem 1rem;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  transition: all 0.15s;
+}
+.nav-link:hover { color: var(--text); text-decoration: none; }
+.nav-link.active {
+  color: var(--text);
+  text-decoration: none;
+  background: var(--surface-card);
+  box-shadow: -2px -2px 6px rgba(255, 255, 255, 0.8), 2px 2px 6px rgba(203, 213, 225, 0.6);
+}
+:root[data-theme='dark'] .nav-link.active { box-shadow: var(--clay); }
+
+/* Buttons: clay pills with a bottom lip */
+.btn {
+  border: 0;
+  border-radius: 9999px;
+  padding: 0.75rem 1.5rem;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  background: var(--surface-card);
+  color: var(--text);
+  box-shadow: var(--clay);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.btn-primary {
+  background: var(--emerald);
+  color: #fff;
+  box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.5), 0 6px 0 var(--emerald-lip);
+}
+.btn-primary:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15), 0 2px 0 var(--emerald-lip);
+}
+.btn-outline {
+  background: var(--indigo);
+  color: #fff;
+  box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.5), 0 6px 0 var(--indigo-lip);
+}
+.btn-outline:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15), 0 2px 0 var(--indigo-lip);
+}
+.btn:not(.btn-primary):not(.btn-outline):active:not(:disabled) { box-shadow: var(--clay-inset); }
+.btn:focus-visible, .nav-link:focus-visible { outline: 3px solid rgba(99, 102, 241, 0.5); outline-offset: 2px; }
+
+/* Cards: borderless clay */
+.question-card, .review-card, .stat-card, .subject-card, .feature-card,
+.usecase-card, .step-card, .test-card, .score-summary-card, .generate-card, .add-test-box {
+  border: 0;
+  border-radius: 2rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  background: var(--surface-card);
+  box-shadow: var(--clay);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.subject-card:hover, .feature-card:hover, .usecase-card:hover, .test-card:hover, .step-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--clay-float);
+}
+.subjects-grid, .tests-grid, .features-grid, .usecases-grid, .workflow-steps, .stats-bar { gap: 1.5rem; }
+
+/* Inputs: recessed wells */
+input, select, .count-select {
+  border: 0;
+  border-radius: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--well);
+  box-shadow: var(--clay-inset);
+  font-family: inherit;
+}
+input:focus, select:focus {
+  outline: none;
+  box-shadow: var(--clay-inset), 0 0 0 4px rgba(99, 102, 241, 0.2);
+}
+.upload-box {
+  border: 2px dashed var(--border);
+  border-radius: 2rem;
+  background: var(--surface-low);
+  box-shadow: var(--clay-inset);
+  padding: 2.5rem 1rem;
+}
+
+/* Quiz options: inset well → raised + ring when selected */
+.option-card {
+  border: 0;
+  border-radius: 1rem;
+  padding: 1rem;
+  background: var(--surface-low);
+  box-shadow: var(--clay-inset);
+  transition: all 0.15s;
+}
+.option-card.selected {
+  outline: 0;
+  background: var(--surface-card);
+  box-shadow: var(--clay), 0 0 0 2px var(--indigo);
+}
+.option-letter {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: var(--surface-card);
+  box-shadow: var(--clay);
+  font-family: var(--font-display);
+}
+
+/* Result states */
+.correct-border { border-left: 0; background: var(--correct-tint); box-shadow: var(--clay), 0 0 0 2px var(--emerald); }
+.incorrect-border { border-left: 0; background: var(--incorrect-tint); box-shadow: var(--clay), 0 0 0 2px var(--coral); }
+.explanation-box { border: 0; border-radius: 1rem; background: var(--surface-low); box-shadow: var(--clay-inset); }
+.alert-box.error { border: 0; border-radius: 1rem; background: var(--incorrect-tint); box-shadow: 0 0 0 2px var(--coral); }
+
+.spinner { border-color: var(--well); border-top-color: var(--emerald); }
+
+.footer { border-top: 0; font-size: 13px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .subject-card, .feature-card, .usecase-card, .test-card, .step-card, .option-card { transition: none; }
+}
