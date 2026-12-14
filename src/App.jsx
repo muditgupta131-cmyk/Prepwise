@@ -1,35 +1,40 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { lazy } from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 import Layout from './components/Layout';
-import Home from './pages/Home';
-import GenerateQuiz from './pages/GenerateQuiz';
-import Quiz from './pages/Quiz';
-import Result from './pages/Result';
-import About from './pages/About';
-import CalendarPage from './pages/CalendarPage';
-import SubjectPracticePage from './pages/SubjectPracticePage';
-import SubjectDetail from './pages/SubjectDetail';
-import NotFound from './pages/NotFound';
 import Dashboard, { DashboardProfile, DashboardStats } from './pages/Dashboard';
-import './App.css';
-import './styles/stitch.css';
+import NotFound from './pages/NotFound';
+
+// Code splitting: each page is downloaded only when the user opens it (see <Suspense> in Layout)
+const Home = lazy(() => import('./pages/Home'));
+const GenerateQuiz = lazy(() => import('./pages/GenerateQuiz'));
+const Subjects = lazy(() => import('./pages/Subjects'));
+const SubjectDetail = lazy(() => import('./pages/SubjectDetail'));
+const Quiz = lazy(() => import('./pages/Quiz'));
+const Result = lazy(() => import('./pages/Result'));
+const CalendarPage = lazy(() => import('./pages/CalendarPage'));
+const About = lazy(() => import('./pages/About'));
+
+// Protected route: /quiz and /result only open when a quiz has been started
+function RequireQuiz({ children }) {
+  const hasQuiz = useSelector((state) => state.quiz.questions.length > 0);
+  return hasQuiz ? children : <Navigate to="/generate" replace />;
+}
 
 function App() {
-  // Quiz state lives in the Redux store, so no props are passed to pages
   return (
-    <Router>
+    <BrowserRouter>
       <Routes>
-        {/* Nested routes share the Layout (Navbar + Footer) via <Outlet /> */}
+        {/* Nested routes: every page renders inside Layout's <Outlet /> */}
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="generate" element={<GenerateQuiz />} />
-          <Route path="subjects" element={<SubjectPracticePage />} />
+          <Route path="subjects" element={<Subjects />} />
           <Route path="subjects/:subjectId" element={<SubjectDetail />} />
-          <Route path="quiz" element={<Quiz />} />
-          <Route path="result" element={<Result />} />
+          <Route path="quiz" element={<RequireQuiz><Quiz /></RequireQuiz>} />
+          <Route path="result" element={<RequireQuiz><Result /></RequireQuiz>} />
           <Route path="calendar" element={<CalendarPage />} />
           <Route path="about" element={<About />} />
-          {/* Second level of nesting: Dashboard tabs render in Dashboard's <Outlet /> */}
           <Route path="dashboard" element={<Dashboard />}>
             <Route index element={<DashboardProfile />} />
             <Route path="stats" element={<DashboardStats />} />
@@ -37,7 +42,7 @@ function App() {
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
-    </Router>
+    </BrowserRouter>
   );
 }
 

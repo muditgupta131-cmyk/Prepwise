@@ -64,33 +64,30 @@ npm run dev
 
 ```text
 PrepWise/
-├── server.js               # Express backend handling Gemini API & Multer file uploads
-├── package.json            # Dependencies configuration
+├── server.js               # Express backend for local development
+├── api/generate-quiz.js    # Same endpoint as a Vercel serverless function
+├── lib/generateQuiz.js     # Shared quiz logic: read file -> ask Gemini -> clean JSON
+├── vite.config.js          # Vite config with /api proxy to the backend
+├── vercel.json             # SPA rewrite so refresh / deep links work on Vercel
 ├── .env.example            # Environment variables template
-├── vite.config.js          # Vite config with API proxy
-├── README.md               # Setup and usage guide
-├── VIVA_GUIDE.md           # Comprehensive viva Q&A and technical breakdown
-├── PROJECT_EXPLANATION.md  # Group project presentation document
-├── index.html              # Entry HTML shell
+├── public/images/          # Logo and photos
 └── src/
-    ├── main.jsx            # Entry point for React DOM
-    ├── App.jsx             # Top-level component with React Router & State
-    ├── index.css           # CSS Reset & Design Tokens
-    ├── App.css             # Component layout and responsive styles
+    ├── main.jsx            # Entry: Redux Provider + Context providers
+    ├── App.jsx             # Routes (nested, dynamic, protected, 404) + lazy loading
+    ├── index.css           # All styles: CSS variables, flexbox, grid, media queries
     ├── components/
-    │   ├── Navbar.jsx      # Navigation header (Home, Generate, About)
-    │   ├── Button.jsx      # Reusable button component
-    │   ├── FileUpload.jsx  # File dropzone & question count selector
-    │   ├── QuestionCard.jsx# Interactive single-question card
-    │   └── FeatureCard.jsx # Feature card for homepage
-    ├── pages/
-    │   ├── Home.jsx        # Landing page
-    │   ├── GenerateQuiz.jsx# Upload form & Gemini API trigger
-    │   ├── Quiz.jsx        # Quiz execution page
-    │   ├── Result.jsx      # Performance summary & detailed review
-    │   └── About.jsx       # About & tech stack overview
-    └── data/
-        └── sampleQuiz.js   # Offline fallback sample questions
+    │   ├── Layout.jsx      # Navbar + <Outlet /> + footer, <Suspense> for lazy pages
+    │   ├── Navbar.jsx      # Desktop links, phone bottom tabs, theme toggle
+    │   ├── Button.jsx      # Reusable button (props + rest/spread)
+    │   ├── FileUpload.jsx  # Reusable file drop zone
+    │   └── QuestionCard.jsx# One question with A-D options
+    ├── context/            # Context API: ExamContext, UserContext, ThemeContext
+    ├── hooks/
+    │   └── useLocalStorage.js # Custom hook: useState that survives refresh
+    ├── store/              # Redux Toolkit: store.js + quizSlice.js
+    ├── pages/              # Home, GenerateQuiz, Subjects, SubjectDetail, Quiz,
+    │                       # Result, CalendarPage, Dashboard, About, NotFound
+    └── data/               # sampleQuiz, subjectQuizzes, quizHistory (+ self-check)
 ```
 
 ---
@@ -107,6 +104,5 @@ PrepWise/
 
 ## 🔮 Future Improvements
 
-- Save quiz history in browser `localStorage`.
 - Support multiple choice selection (select all that apply).
-- Add difficulty selection options (Easy, Medium, Hard).
+- Add Jest + React Testing Library tests for the components.

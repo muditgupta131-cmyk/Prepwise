@@ -1,141 +1,54 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import Button from '../components/Button';
 
-// Result Page Component
+// Result page: score summary + review of every question
 function Result() {
-  const { questions, userAnswers, score } = useSelector((state) => state.quiz);
   const navigate = useNavigate();
+  const { questions, userAnswers, score } = useSelector((state) => state.quiz);
 
-  // If no questions exist (e.g. direct page refresh/access), redirect to subjects or generate page
-  if (!questions || questions.length === 0) {
-    return (
-      <div className="no-quiz-container">
-        <h2>No Results to Display</h2>
-        <p>Please select a subject or generate a quiz first.</p>
-        <div className="hero-cta-group">
-          <Button
-            text="Go to Subject Library"
-            onClick={() => navigate('/subjects')}
-            variant="primary"
-          />
-          <Button
-            text="Go to Generate Quiz"
-            onClick={() => navigate('/generate')}
-            variant="outline"
-          />
-        </div>
-      </div>
-    );
-  }
-
-  const totalQuestions = questions.length;
-  const incorrectCount = totalQuestions - score;
-  const percentage = Math.round((score / totalQuestions) * 100);
+  const total = questions.length;
+  const percentage = Math.round((score / total) * 100);
 
   return (
-    <div className="result-page">
-      <div className="result-container">
-        {/* Header */}
-        <div className="result-header">
-          <span className="party-emoji">🎉</span>
-          <h1 className="result-title">Quiz Completed!</h1>
-          <p className="result-subtitle">Here is a breakdown of your quiz performance.</p>
-        </div>
+    <div className="stack-lg" style={{ maxWidth: '56rem', margin: '0 auto' }}>
+      <header className="stack-sm text-center">
+        <span style={{ fontSize: 48 }}>🎉</span>
+        <h1 className="title">Quiz Completed!</h1>
+        <p className="muted">Here is a breakdown of your quiz performance.</p>
+      </header>
 
-        {/* Score Summary Box */}
-        <div className="score-summary-card">
-          <div className="score-badge">
-            <span className="score-number">{score}</span>
-            <span className="score-total">/ {totalQuestions}</span>
-          </div>
-          <div className="score-stats">
-            <div className="stat-item correct">
-              <span className="stat-value">{score}</span>
-              <span className="stat-label">Correct Answers</span>
+      <section className="card big row" style={{ justifyContent: 'space-around', gap: '1.5rem' }}>
+        <div className="circle lg bg-mint" style={{ width: 110, height: 110 }}>{score}<span className="small">/{total}</span></div>
+        <div className="text-center"><div className="title text-green">{score}</div><div className="muted small">Correct</div></div>
+        <div className="text-center"><div className="title text-red">{total - score}</div><div className="muted small">Incorrect</div></div>
+        <div className="text-center"><div className="title text-indigo">{percentage}%</div><div className="muted small">Score</div></div>
+      </section>
+
+      <section className="stack">
+        <h2 className="subtitle">Detailed Answer Review</h2>
+        {questions.map((q, i) => {
+          const userAnswer = userAnswers[i];
+          const isCorrect = userAnswer === q.answer;
+          return (
+            <div key={i} className={`card review-card stack-sm ${isCorrect ? '' : 'wrong'}`}>
+              <div className="row between">
+                <span className="eyebrow text-indigo">Question {i + 1}</span>
+                <span className={`chip flat ${isCorrect ? 'bg-mint' : 'bg-red'}`}>{isCorrect ? '✓ Correct' : '✗ Incorrect'}</span>
+              </div>
+              <h3 className="h3">{q.question}</h3>
+              <p>Your answer: <strong className={isCorrect ? 'text-green' : 'text-red'}>{userAnswer || 'Not answered'}</strong></p>
+              {!isCorrect && <p>Correct answer: <strong className="text-green">{q.answer}</strong></p>}
+              {q.explanation && <div className="well small">💡 {q.explanation}</div>}
             </div>
-            <div className="stat-item incorrect">
-              <span className="stat-value">{incorrectCount}</span>
-              <span className="stat-label">Incorrect Answers</span>
-            </div>
-            <div className="stat-item percentage">
-              <span className="stat-value">{percentage}%</span>
-              <span className="stat-label">Total Percentage</span>
-            </div>
-          </div>
-        </div>
+          );
+        })}
+      </section>
 
-        {/* Answer Review Section */}
-        <div className="review-section">
-          <h2 className="review-title">Detailed Answer Review</h2>
-
-          <div className="review-list">
-            {questions.map((item, index) => {
-              const userAnswer = userAnswers[index];
-              const isCorrect = userAnswer === item.answer;
-
-              return (
-                <div
-                  key={index}
-                  className={`review-card ${isCorrect ? 'correct-border' : 'incorrect-border'}`}
-                >
-                  <div className="review-card-header">
-                    <span className="review-question-num">Question {index + 1}</span>
-                    <span className={`status-badge ${isCorrect ? 'status-correct' : 'status-incorrect'}`}>
-                      {isCorrect ? '✓ Correct' : '✗ Incorrect'}
-                    </span>
-                  </div>
-
-                  <h3 className="review-question-text">{item.question}</h3>
-
-                  <div className="review-answers-info">
-                    <div className="review-answer-row">
-                      <strong>Your Answer: </strong>
-                      <span className={isCorrect ? 'text-correct' : 'text-incorrect'}>
-                        {userAnswer ? userAnswer : 'Not Answered'}
-                      </span>
-                    </div>
-
-                    {!isCorrect && (
-                      <div className="review-answer-row">
-                        <strong>Correct Answer: </strong>
-                        <span className="text-correct">{item.answer}</span>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Explanation box */}
-                  {item.explanation && (
-                    <div className="explanation-box">
-                      <span className="explanation-label">💡 Explanation: </span>
-                      <span>{item.explanation}</span>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Action Buttons */}
-        <div className="result-actions hero-cta-group">
-          <Button
-            text="Back to Subject Library 📚"
-            onClick={() => navigate('/subjects')}
-            variant="primary"
-          />
-          <Button
-            text="Retake Quiz 🔄"
-            onClick={() => navigate('/quiz')}
-            variant="outline"
-          />
-          <Button
-            text="Upload New Notes 📤"
-            onClick={() => navigate('/generate')}
-            variant="secondary"
-          />
-        </div>
+      <div className="row center" style={{ gap: '1rem' }}>
+        <Button variant="primary" onClick={() => navigate('/subjects')}>Back to Subject Library 📚</Button>
+        <Button onClick={() => navigate('/quiz')}>Retake Quiz 🔄</Button>
+        <Button variant="secondary" onClick={() => navigate('/generate')}>Upload New Notes 📤</Button>
       </div>
     </div>
   );

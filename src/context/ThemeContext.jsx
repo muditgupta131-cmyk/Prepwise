@@ -1,25 +1,26 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect } from 'react';
+import { useLocalStorage } from '../hooks/useLocalStorage';
 
-// Context API: dark/light theme shared by the whole app (toggle button lives in Navbar)
+// Context API: light/dark theme shared by the whole app (toggle button is in the Navbar)
 const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
+  const [theme, setTheme] = useLocalStorage('theme', 'light');
 
-  // Put the theme on <html> so CSS can read it, and remember it after refresh
+  // Put the theme on <html> so the CSS variables in index.css switch colors
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
   }, [theme]);
 
+  const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark');
+
   return (
-    <ThemeContext.Provider value={{ theme, setTheme }}>
+    <ThemeContext.Provider value={{ theme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );
 }
 
-// Custom hook to read the theme context
 export function useTheme() {
   return useContext(ThemeContext);
 }

@@ -1,15 +1,9 @@
-import React from 'react';
-
-// Reusable Button component that accepts text, click handler, variant, and type as props
-function Button({ text, onClick, type = 'button', variant = 'primary', disabled = false, className = '' }) {
+// Reusable button. variant: 'soft' | 'primary' | 'secondary'
+// Any other prop (onClick, disabled, type...) is passed straight to <button>.
+function Button({ children, variant = 'soft', className = '', ...props }) {
   return (
-    <button
-      type={type}
-      onClick={onClick}
-      disabled={disabled}
-      className={`btn btn-${variant} ${className}`}
-    >
-      {text}
+    <button type="button" className={`btn btn-${variant} ${className}`} {...props}>
+      {children}
     </button>
   );
 }

@@ -1,52 +1,41 @@
-import React from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { useUser } from '../context/UserContext';
 
-const tabClass = ({ isActive }) => (isActive ? 'nav-link active' : 'nav-link');
-
-// Dashboard layout: tab links + the selected child route rendered in <Outlet />
+// Dashboard: tab links + the chosen child route (nested routing with <Outlet />)
 function Dashboard() {
   const { name } = useUser();
 
   return (
-    <div className="generate-page">
-      <div className="generate-card">
-        <h1 className="page-title">Hi, {name || 'Student'}</h1>
-        <nav className="navbar-links">
-          <NavLink to="/dashboard" className={tabClass} end>Profile</NavLink>
-          <NavLink to="/dashboard/stats" className={tabClass}>Stats</NavLink>
-        </nav>
-        <Outlet />
-      </div>
+    <div className="card big stack" style={{ maxWidth: '40rem', margin: '0 auto' }}>
+      <h1 className="title">Hi, {name || 'Student'} 👋</h1>
+      <nav className="segmented">
+        <NavLink to="/dashboard" end className={({ isActive }) => (isActive ? 'active' : '')}>Profile</NavLink>
+        <NavLink to="/dashboard/stats" className={({ isActive }) => (isActive ? 'active' : '')}>Stats</NavLink>
+      </nav>
+      <Outlet />
     </div>
   );
 }
 
-// /dashboard — name input bound to UserContext (Navbar updates while typing)
+// /dashboard: the name is saved in UserContext, so the Navbar updates while you type
 export function DashboardProfile() {
   const { name, setName } = useUser();
 
   return (
-    <label className="count-label">
-      Your Name:
-      <input
-        type="text"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        placeholder="Enter your name"
-        className="count-select"
-      />
-    </label>
+    <div>
+      <label className="label" htmlFor="name">Your Name</label>
+      <input id="name" className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Enter your name" />
+    </div>
   );
 }
 
-// /dashboard/stats — last submitted quiz from the Redux store
+// /dashboard/stats: last submitted quiz from the Redux store
 export function DashboardStats() {
   const { questions, score, submitted } = useSelector((state) => state.quiz);
 
-  if (!submitted) return <p>No quiz submitted yet.</p>;
-  return <p>Last quiz score: {score} / {questions.length}</p>;
+  if (!submitted) return <p className="muted">No quiz submitted yet.</p>;
+  return <p className="h3">Last quiz score: {score} / {questions.length}</p>;
 }
 
 export default Dashboard;
