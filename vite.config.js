@@ -4,6 +4,8 @@ import react from '@vitejs/plugin-react';
 // Vite configuration for PrepWise React application
 export default defineConfig({
   plugins: [react()],
+  // Vitest: jsdom is a fake browser so React components can render in tests
+  test: { environment: 'jsdom', setupFiles: './src/setupTests.js' },
   server: {
     port: 5173,
     proxy: {
