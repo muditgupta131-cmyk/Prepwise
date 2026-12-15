@@ -10,7 +10,7 @@ function FileUpload({ file, onSelect, onRemove }) {
         <h3 className="h3">Drag &amp; drop lecture notes or slides</h3>
         <p className="muted">PrepWise turns PDF chapters, text notes and photos of handwritten pages into practice MCQs.</p>
         <span className="chip text-green"><span className="icon">folder_open</span> Browse Local Files</span>
-        <span className="muted small">PDF · PNG / JPG / WEBP · TXT — max 15MB</span>
+        <span className="muted small">PDF · PNG / JPG / WEBP · TXT — max 4MB</span>
       </label>
 
       {file && (

@@ -45,7 +45,7 @@ function Navbar() {
             </Link>
             <Link to="/dashboard" className="chip">
               <span className="avatar">{name.trim() ? name.trim()[0].toUpperCase() : '?'}</span>
-              <span className="hide-mobile">{name ? `Hi, ${name} 👋` : 'Set your name'}</span>
+              <span className="hide-mobile">{name ? `Hi, ${name}` : 'Set your name'}</span>
             </Link>
           </div>
         </div>

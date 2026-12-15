@@ -1,4 +1,4 @@
-# 🎓 PrepWise — Viva Guide (Front End Engineering-II, 25CSE0203)
+# PrepWise — Viva Guide (Front End Engineering-II, 25CSE0203)
 
 Where each syllabus topic is used in PrepWise, so you can open the file and explain it.
 

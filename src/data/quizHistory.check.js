@@ -1,6 +1,6 @@
 // Self-check for quizHistory.js — run with: npm run check
 import assert from 'node:assert/strict';
-import { computeStats, daysUntil } from './quizHistory.js';
+import { addEntry, computeStats, daysUntil } from './quizHistory.js';
 
 const today = new Date(2026, 11, 1); // 1 Dec 2026
 const q = (day, score, total = 5) => ({ day, score, total });
@@ -20,5 +20,13 @@ assert.equal(computeStats([q('2026-12-01', 5, 5), q('2026-12-01', 5, 10)], today
 assert.equal(daysUntil('2026-12-04', today), 3);
 assert.equal(daysUntil('2026-12-01', today), 0);
 assert.equal(daysUntil('2026-08-25', today) < 0, true);
+
+// addEntry: only the latest `keep` quizzes keep their questions and answers
+const withDetails = (n) => ({ day: '2026-12-01', score: n, total: 5, questions: [{ question: 'Q' }], answers: { 0: 'A' } });
+const saved = addEntry([withDetails(1), withDetails(2)], withDetails(3), 2);
+assert.equal(saved.length, 3); // nothing is deleted, so stats keep counting every quiz
+assert.equal(saved[0].questions, undefined); // oldest lost its details
+assert.equal(saved[1].questions.length, 1); // the latest two keep them
+assert.equal(saved[2].score, 3);
 
 console.log('quizHistory: all checks passed');

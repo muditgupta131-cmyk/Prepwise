@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrepWise — Mudit's Part (AI Upload + Backend) · Study Page</title>
+<style>
+  :root{--bg:#f7f8fb;--card:#fff;--ink:#1c2230;--muted:#5d667a;--line:#e2e6ee;--brand:#4f46e5;--soft:#eef0ff;--green:#0f9d58;--greenbg:#e8f6ee;--amber:#b7791f;--amberbg:#fff6e0;--red:#c53030;--redbg:#fde8e8;--code:#0f1424}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  .wrap{display:grid;grid-template-columns:260px 1fr;max-width:1200px;margin:0 auto}
+  nav.toc{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:24px 16px;border-right:1px solid var(--line);font-size:14px}
+  nav.toc b{display:block;margin:14px 0 4px;color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+  nav.toc a{display:block;padding:3px 8px;color:var(--ink);text-decoration:none;border-radius:6px}
+  nav.toc a:hover{background:var(--soft);color:var(--brand)}
+  main{padding:32px 36px 80px;min-width:0}
+  h1{font-size:2rem;margin:0 0 6px}
+  h2{font-size:1.5rem;margin:56px 0 12px;padding-top:12px;border-top:2px solid var(--line)}
+  h3{font-size:1.15rem;margin:28px 0 8px}
+  p{margin:8px 0}
+  .lead{color:var(--muted);font-size:1.05rem}
+  code{font:13.5px/1.4 ui-monospace,Menlo,Consolas,monospace;background:#edf0f7;padding:1px 5px;border-radius:4px}
+  pre{background:var(--code);color:#e6e9f5;padding:14px 16px;border-radius:10px;overflow:auto;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:10px 0}
+  pre code{background:none;padding:0;color:inherit}
+  pre .c{color:#7f8bb3}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14.5px;background:var(--card)}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#f0f2f8}
+  .box{border-radius:10px;padding:12px 16px;margin:14px 0;border:1px solid}
+  .why{background:var(--soft);border-color:#cfd3ff}
+  .tip{background:var(--greenbg);border-color:#bfe5cd}
+  .warn{background:var(--amberbg);border-color:#f1d9a0}
+  .bad{background:var(--redbg);border-color:#f3bcbc}
+  .box>b:first-child{display:block;margin-bottom:2px}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+  .flow span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600}
+  .flow i{font-style:normal;color:var(--muted)}
+  .flow .me{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--brand);margin-left:6px;vertical-align:middle}
+  details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0}
+  details>summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none}
+  details>summary::before{content:"▸ ";color:var(--brand)}
+  details[open]>summary::before{content:"▾ "}
+  details>div{padding:0 14px 12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .card h4{margin:0 0 6px}
+  ul,ol{padding-left:22px;margin:6px 0}
+  li{margin:3px 0}
+  .step{counter-increment:s;position:relative;padding-left:44px;margin:14px 0}
+  .step::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700}
+  .steps{counter-reset:s}
+  @media(max-width:860px){.wrap{grid-template-columns:1fr}nav.toc{display:none}main{padding:20px 16px 60px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="toc">
+  <strong>PrepWise study page</strong>
+  <b>Start here</b>
+  <a href="#how">How to use this page</a>
+  <a href="#big">The big picture</a>
+  <a href="#words">Words you must know</a>
+  <b>Mudit's part</b>
+  <a href="#form">1. The form (GenerateQuiz.jsx)</a>
+  <a href="#fileup">2. FileUpload.jsx</a>
+  <a href="#send">3. fetch + FormData</a>
+  <a href="#server">4. server.js (Express)</a>
+  <a href="#brain">5. generateQuiz.js (the brain)</a>
+  <a href="#vercel">6. Vercel function + busboy</a>
+  <a href="#key">7. Why the API key stays hidden</a>
+  <a href="#config">8. package.json, vite, .env</a>
+  <a href="#test">9. Testing (quizSlice.test)</a>
+  <a href="#run">10. Run &amp; demo script</a>
+  <a href="#mviva">11. Viva Q&amp;A (Mudit)</a>
+  <b>Teammates</b>
+  <a href="#react">React in 10 minutes</a>
+  <a href="#shiv">Shiv</a>
+  <a href="#vaibhav">Vaibhav</a>
+  <a href="#ansh">Ansh</a>
+  <a href="#join">How the 4 parts connect</a>
+  <b>Exam</b>
+  <a href="#rubric">Rubric map</a>
+  <a href="#practice">Practice questions</a>
+  <a href="#honest">Honest limits</a>
+</nav>
+
+<main>
+<h1>PrepWise — Mudit's Part: AI Upload + Backend</h1>
+<p class="lead">Written for someone who has never used these tools. Every new word is explained the first time it appears. Read top to bottom once, then use the viva questions to test yourself.</p>
+
+<h2 id="how">How to use this page</h2>
+<div class="grid">
+  <div class="card"><h4>1. Read the big picture</h4><p>One diagram that shows where your part sits. Everything else hangs off it.</p></div>
+  <div class="card"><h4>2. Learn the words</h4><p>The vocabulary table is the part most people skip, and it is why they freeze in a viva.</p></div>
+  <div class="card"><h4>3. Walk the code</h4><p>Each section shows a real piece of your code, then explains it line by line, and says <em>why</em> it is written that way.</p></div>
+  <div class="card"><h4>4. Self-test</h4><p>Click the question bars to reveal answers. Try to say the answer out loud <em>before</em> you open it.</p></div>
+</div>
+<div class="box warn"><b>AI policy reminder</b>The rubric gives zero for work "directly generated by AI without significant personal contribution", and the viva (5 marks) is about explaining <em>your</em> code independently. So do not memorise this page. Understand it, then explain in your own words. Open the real files while you read.</div>
+
+<h2 id="big">The big picture</h2>
+<p>PrepWise lets a student upload notes (PDF, photo, or text) and get an AI-written multiple-choice quiz. <strong>Your part is the journey from "student clicks Generate" to "questions arrive back".</strong></p>
+
+<div class="flow">
+  <span>Student's browser<br><small>React page</small></span><i>→</i>
+  <span class="me">GenerateQuiz.jsx<br><small>form + fetch</small></span><i>→ HTTP POST →</i>
+  <span class="me">server.js<br><small>Express + multer</small></span><i>→</i>
+  <span class="me">generateQuiz.js<br><small>read file, build prompt</small></span><i>→</i>
+  <span>Google Gemini<br><small>AI model</small></span>
+</div>
+<div class="flow">
+  <span>Gemini</span><i>→ JSON text →</i>
+  <span class="me">generateQuiz.js<br><small>clean + validate</small></span><i>→ JSON →</i>
+  <span class="me">GenerateQuiz.jsx</span><i>→</i>
+  <span>Redux store<br><small>(Ansh's part)</small></span><i>→</i>
+  <span>/quiz page</span>
+</div>
+
+<div class="box why"><b>Analogy: a restaurant</b>
+The <strong>browser</strong> is the customer. The <strong>frontend</strong> (React) is the menu and the table where you place the order. The <strong>backend</strong> (Express) is the waiter who carries the order to the kitchen. <strong>Gemini</strong> is the chef. The waiter also makes sure the order is valid ("we don't have 500 burgers"), and the <strong>API key</strong> is the kitchen's private key that customers must never be handed.</div>
+
+<h3>Which files are mine</h3>
+<table>
+<tr><th>File</th><th>Runs where</th><th>One-line job</th></tr>
+<tr><td><code>src/pages/GenerateQuiz.jsx</code></td><td>Browser</td><td>The form: choose file/paste text, count, difficulty, topic; sends the request; shows loading and errors.</td></tr>
+<tr><td><code>src/components/FileUpload.jsx</code></td><td>Browser</td><td>Reusable drag-and-drop file picker.</td></tr>
+<tr><td><code>server.js</code></td><td>Your computer (Node)</td><td>Local web server: receives the upload on <code>/api/generate-quiz</code>.</td></tr>
+<tr><td><code>lib/generateQuiz.js</code></td><td>Node (local or Vercel)</td><td>The brain: reads the file, asks Gemini, checks the answer.</td></tr>
+<tr><td><code>api/generate-quiz.js</code></td><td>Vercel (cloud)</td><td>Same job as <code>server.js</code>, for the deployed site.</td></tr>
+<tr><td><code>.env.example</code>, <code>package.json</code>, <code>vite.config.js</code>, <code>vercel.json</code></td><td>Config</td><td>Secrets template, dependencies and scripts, dev proxy, deployment rules.</td></tr>
+<tr><td><code>src/data/quizHistory.check.js</code></td><td>Node</td><td>The assert-based test (<code>npm run check</code>).</td></tr>
+</table>
+
+<h2 id="words">Words you must know (zero-knowledge vocabulary)</h2>
+<table>
+<tr><th>Word</th><th>Plain meaning</th><th>In PrepWise</th></tr>
+<tr><td>Frontend</td><td>The part the user sees and clicks. It runs inside the user's browser.</td><td>React app in <code>src/</code></td></tr>
+<tr><td>Backend / server</td><td>A program running on a computer that waits for requests and answers them. Users never see it.</td><td><code>server.js</code></td></tr>
+<tr><td>HTTP</td><td>The language browsers and servers use to talk. A request goes out, a response comes back.</td><td>Every upload</td></tr>
+<tr><td>API</td><td>A "menu" of things a server can do, each at an address (URL).</td><td><code>/api/generate-quiz</code></td></tr>
+<tr><td>REST API</td><td>An API built on HTTP where the URL names the thing and the method names the action (GET = read, POST = send/create).</td><td><code>POST /api/generate-quiz</code>, <code>GET /api/health</code></td></tr>
+<tr><td>Endpoint / route</td><td>One address on the API.</td><td><code>/api/health</code></td></tr>
+<tr><td>JSON</td><td>Text format for data: <code>{"name":"Asha","marks":[1,2]}</code>. JavaScript reads it with <code>JSON.parse</code> and writes it with <code>JSON.stringify</code>.</td><td>Questions come back as JSON</td></tr>
+<tr><td>Status code</td><td>A number in the response saying how it went. 200 OK, 400 you sent something wrong, 413 too large, 500 server broke, 502 the service behind me failed.</td><td>All error handling</td></tr>
+<tr><td>Port / localhost</td><td><code>localhost</code> = this very computer. A port is a numbered door on it. Vite uses 5173, our server uses 5001.</td><td>Dev setup</td></tr>
+<tr><td>Node.js</td><td>Lets JavaScript run outside the browser, so we can write servers in it.</td><td>Runs <code>server.js</code></td></tr>
+<tr><td>npm / package.json</td><td>npm downloads libraries ("packages"). <code>package.json</code> lists which ones and defines shortcut commands (<code>npm run server</code>).</td><td>Project root</td></tr>
+<tr><td>Express</td><td>A small library that makes writing a Node web server easy.</td><td><code>server.js</code></td></tr>
+<tr><td>Middleware</td><td>A function a request passes through on its way to your handler (like airport security checks). Examples: <code>cors()</code>, <code>express.json()</code>.</td><td><code>app.use(...)</code></td></tr>
+<tr><td>CORS</td><td>A browser safety rule: a page from one origin (<code>:5173</code>) may not call another (<code>:5001</code>) unless that server says OK. <code>cors()</code> says OK.</td><td><code>app.use(cors())</code></td></tr>
+<tr><td>Proxy</td><td>A middle-man. In dev, Vite receives <code>/api/...</code> and quietly forwards it to port 5001, so the browser thinks everything is one site.</td><td><code>vite.config.js</code></td></tr>
+<tr><td>multipart/form-data</td><td>The HTTP format for sending files plus text fields in one request.</td><td>The upload</td></tr>
+<tr><td><code>FormData</code></td><td>A browser object that builds a multipart body for you.</td><td><code>new FormData()</code></td></tr>
+<tr><td>multer</td><td>Express library that unpacks multipart uploads so you can read <code>req.file</code>.</td><td><code>server.js</code></td></tr>
+<tr><td>busboy</td><td>The lower-level multipart reader. Multer uses it inside; we use it directly on Vercel, where Express/multer are not present.</td><td><code>readMultipart()</code></td></tr>
+<tr><td>Buffer</td><td>Raw bytes of a file held in memory.</td><td><code>file.buffer</code></td></tr>
+<tr><td>MIME type</td><td>A label for file kind: <code>application/pdf</code>, <code>image/png</code>, <code>text/plain</code>.</td><td>Decides how to read the file</td></tr>
+<tr><td>Base64</td><td>A way to write binary bytes (an image) as plain text so it can travel inside JSON.</td><td>Image sent to Gemini</td></tr>
+<tr><td>Gemini</td><td>Google's AI model. We send a prompt, it sends text back.</td><td>The quiz writer</td></tr>
+<tr><td>Prompt</td><td>The instruction text we give the AI.</td><td><code>promptText</code></td></tr>
+<tr><td>API key</td><td>A secret password that proves "this request is from our account" (and bills it).</td><td><code>GEMINI_API_KEY</code></td></tr>
+<tr><td>Environment variable</td><td>A setting kept outside the code, in the computer's environment or a <code>.env</code> file, so secrets don't end up in GitHub.</td><td><code>process.env.GEMINI_API_KEY</code></td></tr>
+<tr><td>Promise / async / await</td><td>Some things take time (network). A Promise is "a result that will arrive later". <code>await</code> pauses <em>this function</em> until it arrives, without freezing the page.</td><td>Everywhere in my code</td></tr>
+<tr><td>Serverless function</td><td>A single function in the cloud that runs only when called; you don't manage a server.</td><td><code>api/generate-quiz.js</code></td></tr>
+</table>
+
+<!-- ======================= MUDIT'S PART ======================= -->
+
+<h2 id="form">1. The form — <code>GenerateQuiz.jsx</code></h2>
+<p>This page collects what the user wants, validates it, sends it, and reacts to the result. It needs <strong>state</strong>: values that the page remembers and that redraw the screen when they change.</p>
+
+<div class="box why"><b>What is state? (and why not a normal variable?)</b>
+A normal variable (<code>let n = 5</code>) changing does <em>not</em> redraw the screen. React state does: when you call the setter (<code>setNumQuestions(10)</code>), React runs the component again and the screen shows the new value. Without state the buttons would change a value that nobody sees.</div>
+
+<pre><code>const [mode, setMode]               = useState('upload');   <span class="c">// 'upload' or 'text'</span>
+const [file, setFile]               = useState(null);       <span class="c">// the chosen File object</span>
+const [text, setText]               = useState('');         <span class="c">// pasted notes</span>
+const [numQuestions, setNumQuestions] = useState(10);
+const [difficulty, setDifficulty]   = useState('medium');
+const [focusTopic, setFocusTopic]   = useState('');
+const [loading, setLoading]         = useState(false);      <span class="c">// request in flight?</span>
+const [error, setError]             = useState('');         <span class="c">// message to show</span></code></pre>
+<p><code>const [a, setA] = useState(x)</code> is <strong>array destructuring</strong> (ES6): <code>useState</code> returns a 2-item array <code>[value, setter]</code> and we give the items names.</p>
+
+<h3>Controlled components</h3>
+<pre><code>&lt;textarea value={text} onChange={(e) =&gt; setText(e.target.value)} /&gt;</code></pre>
+<p>"Controlled" means React state is the single source of truth. The box shows <code>text</code>; every keystroke calls <code>onChange</code>, which updates <code>text</code>, which redraws the box. <strong>Why:</strong> because the value lives in state, we can count characters (<code>{'{text.length}'} / 15000</code>), clear it, fill it with the sample excerpt, and read it on submit without touching the DOM.</p>
+
+<h3>Validation (checking input before using it)</h3>
+<table>
+<tr><th>Check</th><th>Where</th><th>Why</th></tr>
+<tr><td>File larger than 15 MB → error, file rejected</td><td><code>handleFileSelect</code></td><td>Fail fast, before wasting an upload.</td></tr>
+<tr><td>No file / empty pasted text → error message</td><td><code>handleSubmit</code></td><td>Nothing to make a quiz from.</td></tr>
+<tr><td><code>maxLength</code> on textarea (15000) and focus input (200)</td><td>JSX attributes</td><td>Prevents huge prompts.</td></tr>
+<tr><td>Fixed choices for count (5/10/15/20) and difficulty (3 tiles)</td><td>Button groups instead of free typing</td><td>The user can't enter an invalid value in the first place.</td></tr>
+</table>
+<div class="box tip"><b>Key interview point</b>The frontend checks are for <em>friendly UX</em> only. Anyone can bypass a browser (e.g. with curl), so the <strong>server repeats every check</strong> (section 5). Never trust the client.</div>
+
+<h3>One-line tricks you will be asked about</h3>
+<ul>
+<li><code>e.preventDefault()</code> — a form's default action reloads the whole page. We stop that so React stays in control.</li>
+<li><code>e.target.value = ''</code> after picking a file — resets the input so choosing the <em>same</em> file again still fires <code>onChange</code>.</li>
+<li><code>new File([text], 'notes.txt', {type:'text/plain'})</code> — pasted text is wrapped as a fake text file so the server has <strong>one</strong> code path for both modes (simpler server).</li>
+<li><code>{'{error && <div className="alert">…</div>}'}</code> — conditional rendering: show the alert only if <code>error</code> is not empty.</li>
+<li><code>aria-live="polite"</code>, <code>role="alert"</code>, <code>aria-pressed</code> — accessibility: screen readers announce errors and button states.</li>
+</ul>
+
+<h2 id="fileup">2. <code>FileUpload.jsx</code> — a reusable component</h2>
+<pre><code>function FileUpload({ file, onSelect, onRemove }) { ... }</code></pre>
+<p>A <strong>component</strong> is a function that returns UI. <strong>Props</strong> are its inputs (like function arguments). This one does not own any state: the parent (<code>GenerateQuiz</code>) owns <code>file</code> and passes it down, plus callbacks <code>onSelect</code> and <code>onRemove</code> to change it. That pattern is called <strong>lifting state up</strong>. <strong>Why:</strong> the parent needs the file at submit time, so the parent must hold it; the child just displays and reports clicks.</p>
+<ul>
+<li><code>&lt;input type="file" accept=".pdf,.txt,image/*"&gt;</code> restricts the picker to PDF, text, and images. It is invisible and stretched over the dashed box, so both clicking and drag-and-drop work with zero extra JavaScript.</li>
+<li>It sits inside a <code>&lt;label&gt;</code>, which makes the whole box clickable.</li>
+<li><code>(file.size / 1024).toFixed(1)</code> turns bytes into KB with one decimal.</li>
+</ul>
+
+<h2 id="send">3. Sending the request — <code>handleSubmit</code></h2>
+<pre><code>const formData = new FormData();
+formData.append('file', source);
+formData.append('numQuestions', numQuestions);
+formData.append('difficulty', difficulty);
+formData.append('focusTopic', focusTopic.trim());
+
+setLoading(true);  setError('');
+try {
+  const response = await fetch('/api/generate-quiz', { method: 'POST', body: formData });
+  const data = await response.json();
+  if (response.ok &amp;&amp; Array.isArray(data.questions)) {
+    dispatch(startQuiz(data.questions));   <span class="c">// save into Redux</span>
+    navigate('/quiz');                     <span class="c">// go to quiz page</span>
+  } else {
+    setError(data.error || 'Unable to generate questions. Please try again.');
+  }
+} catch {
+  setError('Could not reach the server. Is "npm run server" running?');
+} finally {
+  setLoading(false);
+}</code></pre>
+
+<div class="steps">
+<div class="step"><b>Build the package.</b> <code>FormData</code> is a box that holds the file and the three settings. <code>append(name, value)</code> adds one item. The name <code>'file'</code> must match what the server expects (<code>upload.single('file')</code>).</div>
+<div class="step"><b>Show loading.</b> <code>setLoading(true)</code> disables the buttons and shows a spinner. This prevents double-clicks (two paid AI calls) and tells the user something is happening.</div>
+<div class="step"><b><code>fetch(url, options)</code></b> sends the HTTP request and returns a Promise. <code>await</code> pauses this function until the response arrives. We do <em>not</em> set <code>Content-Type</code>: the browser sets <code>multipart/form-data; boundary=…</code> itself, and setting it by hand would break the boundary.</div>
+<div class="step"><b><code>response.json()</code></b> reads the body and parses it from JSON text into a JavaScript object. It is also async, so it needs <code>await</code>.</div>
+<div class="step"><b>Success path.</b> <code>response.ok</code> is true for 200–299. We also check <code>Array.isArray(data.questions)</code>, a second safety net. Then <code>dispatch(startQuiz(...))</code> puts the questions in the Redux store and <code>navigate('/quiz')</code> changes the page.</div>
+<div class="step"><b>Error path.</b> A bad status gives us <code>data.error</code> from the server, shown in the red alert. <code>catch</code> handles the case where the server did not answer at all (network error, server not running).</div>
+<div class="step"><b><code>finally</code></b> always runs, success or failure, so the spinner can never get stuck.</div>
+</div>
+
+<div class="box why"><b>Why the URL is just <code>/api/generate-quiz</code> (no <code>http://localhost:5001</code>)?</b>
+A relative URL means "same site I'm on". In development Vite's proxy forwards it to port 5001. After deployment, the same URL hits the Vercel function. <strong>One line of code works in both places</strong>, and there is no CORS problem because the browser thinks it's talking to one origin.</div>
+
+<h3>This is exactly what the rubric calls "REST API integration"</h3>
+<table>
+<tr><th>Rubric wording</th><th>Where in your code</th></tr>
+<tr><td>fetch / axios</td><td><code>fetch('/api/generate-quiz', …)</code></td></tr>
+<tr><td>Loading state</td><td><code>loading</code> → spinner, disabled buttons, "Reading your material…"</td></tr>
+<tr><td>Success state</td><td><code>dispatch(startQuiz)</code> + navigate</td></tr>
+<tr><td>Error state</td><td><code>error</code> from server JSON, plus network <code>catch</code></td></tr>
+<tr><td>Empty state</td><td>"Please select a file / paste notes"; server also returns "no usable questions"</td></tr>
+<tr><td>Async workflow</td><td><code>async/await</code>, <code>try/catch/finally</code></td></tr>
+<tr><td>Dynamic data rendering</td><td>Questions arrive as data and become the whole quiz</td></tr>
+</table>
+
+<h2 id="server">4. The local server — <code>server.js</code></h2>
+<pre><code>const app = express();
+app.use(cors());
+app.use(express.json());
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: MAX_FILE_SIZE } });
+
+app.get('/api/health', (req, res) =&gt; res.json({ status: 'ok', ... }));
+
+app.post('/api/generate-quiz', (req, res) =&gt; {
+  upload.single('file')(req, res, async (err) =&gt; {
+    if (err) { ... 413 or 400 ... }
+    dotenv.config({ override: true });
+    const { status, body } = await generateQuiz({ file: req.file, fields: req.body || {} });
+    res.status(status).json(body);
+  });
+});
+
+app.listen(PORT, '0.0.0.0', ...);</code></pre>
+
+<table>
+<tr><th>Piece</th><th>What it does</th><th>Why</th></tr>
+<tr><td><code>express()</code></td><td>Creates the web app.</td><td>Handles routing so we don't parse raw HTTP ourselves.</td></tr>
+<tr><td><code>app.use(cors())</code></td><td>Adds headers allowing cross-origin calls.</td><td>Browser would block 5173→5001 otherwise.</td></tr>
+<tr><td><code>app.use(express.json())</code></td><td>Parses JSON request bodies.</td><td>Needed for any JSON POST (not for the file route, but harmless and standard).</td></tr>
+<tr><td><code>multer.memoryStorage()</code></td><td>Keeps the upload in RAM as <code>req.file.buffer</code>.</td><td>We process it immediately and never need it on disk. No leftover files to clean up.</td></tr>
+<tr><td><code>limits.fileSize</code></td><td>Aborts uploads over 15 MB.</td><td>Stops someone sending a 2 GB file and exhausting memory.</td></tr>
+<tr><td><code>upload.single('file')</code></td><td>Accept <em>one</em> file in the field named <code>file</code>. Text fields go to <code>req.body</code>.</td><td>Matches <code>formData.append('file', …)</code>.</td></tr>
+<tr><td><code>LIMIT_FILE_SIZE → 413</code></td><td>"Payload Too Large".</td><td>The correct status, so the frontend can show a clear message.</td></tr>
+<tr><td><code>dotenv.config({override:true})</code> inside the handler</td><td>Re-reads <code>.env</code> on every request.</td><td>You can fix the API key without restarting the server.</td></tr>
+<tr><td><code>res.status(status).json(body)</code></td><td>Sends status + JSON.</td><td><code>generateQuiz</code> returns <code>{status, body}</code> so the same result can be sent by Express <em>or</em> Vercel.</td></tr>
+<tr><td><code>/api/health</code></td><td>Simple "are you alive?" route.</td><td>Quick manual test: open it in the browser.</td></tr>
+<tr><td><code>listen(PORT, '0.0.0.0')</code></td><td>Starts waiting for requests; <code>0.0.0.0</code> = on all network interfaces.</td><td>Reachable from other devices on your network.</td></tr>
+</table>
+
+<h2 id="brain">5. The brain — <code>lib/generateQuiz.js</code></h2>
+<p>One function, <code>generateQuiz({file, fields})</code>, returns <code>{status, body}</code>. Read it as 9 stages:</p>
+
+<div class="steps">
+<div class="step"><b>Clean the settings (never trust input).</b>
+<pre><code>const numQuestions = Math.min(Math.max(parseInt(fields.numQuestions) || 5, 1), 20);
+const difficulty   = ['easy','medium','hard'].includes(fields.difficulty) ? fields.difficulty : 'medium';
+const focusTopic   = String(fields.focusTopic || '').replace(/\s+/g,' ').trim().slice(0,200);</code></pre>
+<ul>
+<li><code>parseInt(...) || 5</code> — text → number; if it isn't a number, use 5.</li>
+<li><code>Math.max(…,1)</code> then <code>Math.min(…,20)</code> — clamp into 1–20.</li>
+<li>Difficulty is checked against a <strong>whitelist</strong>: anything else becomes <code>'medium'</code>.</li>
+<li>Focus topic is free text that goes <em>inside the AI prompt</em>. We flatten whitespace/newlines and cut to 200 chars so someone can't paste a giant block or a multi-line "ignore your instructions" attack (prompt injection).</li>
+</ul></div>
+
+<div class="step"><b>No file? Stop with 400.</b> "Bad Request": the caller's fault.</div>
+
+<div class="step"><b>Read the API key.</b> <code>process.env.GEMINI_API_KEY</code>, trimmed and with stray quotes removed (a very common <code>.env</code> mistake). Missing → 500 with a clear message.</div>
+
+<div class="step"><b>Turn the file into something the AI can use, based on MIME type.</b>
+<table>
+<tr><th>Type</th><th>What we do</th><th>Why</th></tr>
+<tr><td>PDF</td><td><code>pdf-parse</code> extracts the text.</td><td>The AI is sent plain text.</td></tr>
+<tr><td>Image</td><td>Bytes → base64 → sent as <code>inline_data</code>.</td><td>Gemini can read photos of handwritten notes itself (it's multimodal).</td></tr>
+<tr><td>Anything else (txt)</td><td><code>buffer.toString('utf-8')</code>.</td><td>It's already text.</td></tr>
+</table>
+<code>parsePdf</code> retries up to 3 times because pdf-parse 1.1.x is known to fail its first parses in a fresh process; the code comment says so. That's a pragmatic workaround, not magic.</div>
+
+<div class="step"><b>Build the prompt.</b> A template string (backticks, <code>${'{…}'}</code> inserts values). It demands exactly N MCQs, the difficulty, optional focus, and a strict JSON shape (<code>question, options, answer, explanation</code>). Then the study material is appended. <strong>Why spell out the JSON shape:</strong> our code must parse the reply, so "return ONLY a JSON array" plus <code>responseMimeType: 'application/json'</code> makes the AI answer in a predictable format.</div>
+
+<div class="step"><b>Call Gemini with fallback.</b>
+<pre><code>for (const model of GEMINI_MODELS) {
+  try {
+    const r = await callGeminiAPI(apiKey, promptText, imagePart, model);
+    if (r.candidates &amp;&amp; r.candidates[0]) { apiResponse = r; break; }
+    ...
+    if (r.error &amp;&amp; ![429, 500, 503].includes(r.error.code)) break;
+  } catch (err) { ... }
+}</code></pre>
+A list of models is tried in order. <strong>429</strong> = rate-limited, <strong>503</strong>/<strong>500</strong> = overloaded: another model may work, so continue. Any other error (e.g. 400/403 bad key) would fail on every model, so <code>break</code> immediately. This is <em>resilience</em>: one busy model does not kill the feature.<br>
+<code>callGeminiAPI</code> uses Node's built-in <code>https</code> module wrapped in a <code>new Promise(...)</code> (so we can <code>await</code> it), with a 25-second timeout so a hung request cannot hang the user forever.</div>
+
+<div class="step"><b>Clean the AI's reply.</b> Models sometimes wrap JSON in <code>```json</code> fences. We strip them with regex, then <code>JSON.parse</code>.</div>
+
+<div class="step"><b>Validate each question.</b>
+<pre><code>.filter(q =&gt; q &amp;&amp; typeof q.question === 'string' &amp;&amp; Array.isArray(q.options)
+              &amp;&amp; q.options.length &gt;= 2 &amp;&amp; q.options.includes(q.answer))</code></pre>
+Only well-formed MCQs survive. <strong>Why:</strong> AI output is not guaranteed. If one question had an <code>answer</code> that is not among its options, the quiz page would be unscoreable. The most important check is <code>options.includes(answer)</code>: Ansh's score logic compares <code>userAnswer === q.answer</code>.</div>
+
+<div class="step"><b>Return.</b> Zero valid questions → 502 "AI returned no usable questions". Otherwise <code>{status:200, body:{success:true, questions}}</code>. Anything unexpected is caught by the outer <code>try/catch</code> → 500, so the server <em>never crashes</em> on bad input.</div>
+</div>
+
+<h3>Status codes cheat-sheet (from my code)</h3>
+<table>
+<tr><th>Code</th><th>Meaning</th><th>When</th></tr>
+<tr><td>200</td><td>OK</td><td>Questions generated</td></tr>
+<tr><td>400</td><td>Bad request (client's fault)</td><td>No file, unreadable upload</td></tr>
+<tr><td>413</td><td>Payload too large</td><td>File &gt; 15 MB</td></tr>
+<tr><td>500</td><td>Our server's fault</td><td>API key missing, unexpected exception</td></tr>
+<tr><td>502</td><td>Bad gateway: the service behind us failed</td><td>Gemini down/overloaded, or unusable output</td></tr>
+</table>
+
+<h2 id="vercel">6. Deployment: <code>api/generate-quiz.js</code>, busboy, <code>vercel.json</code></h2>
+<p><strong>Problem:</strong> Vercel hosts static sites and small serverless functions, not a long-running Express server. So when deployed, <code>server.js</code> doesn't exist.</p>
+<p><strong>Solution:</strong> the real logic lives in <code>lib/generateQuiz.js</code>, and there are <em>two thin doors</em> into it:</p>
+<div class="flow">
+  <span>Local: <code>server.js</code> (Express + multer)</span><i>→</i>
+  <span class="me">generateQuiz()</span><i>←</i>
+  <span>Cloud: <code>api/generate-quiz.js</code> (busboy)</span>
+</div>
+<ul>
+<li>The Vercel function exports a handler <code>(req, res)</code>. It rejects anything but POST with 405 and an <code>Allow</code> header.</li>
+<li><code>readMultipart(req)</code> uses <strong>busboy</strong> to read the upload from the raw request, because multer is an Express plugin. It has the same 15 MB limit and returns <code>{fields, file, tooLarge}</code>.</li>
+<li><strong>Why this design (DRY):</strong> if we had copied the logic into both files, every bug fix would need two edits. Now there is one brain.</li>
+<li><code>vercel.json</code>: <code>{"source": "/((?!api/).*)", "destination": "/index.html"}</code> — for every URL <em>except</em> those starting with <code>api/</code>, serve <code>index.html</code>. Why: React Router handles pages in the browser; if you refresh on <code>/quiz</code> the server has no such file and would show 404. This rule hands the request to React, which draws the right page. (That's the earlier "fixed 404 on refresh" commit.)</li>
+</ul>
+<div class="box warn"><b>Known limit (already marked <code>shortcut:</code> in the code)</b>Vercel caps request bodies at about 4.5 MB, so large uploads fail when deployed, while local allows 15 MB.</div>
+
+<h2 id="key">7. Why the API key stays in the backend</h2>
+<div class="box bad"><b>If the key were in React code</b>
+Vite bundles all frontend code into JavaScript files that <em>every visitor downloads</em>. Anyone can open DevTools → Sources/Network and read it. They could then use your Gemini quota (your money), or get your key revoked. Variables prefixed <code>VITE_</code> are also embedded in the bundle, so that is not a fix.</div>
+<div class="box tip"><b>With a backend</b>
+The browser only ever sees <code>/api/generate-quiz</code>. The key lives in <code>.env</code> on the server (or in Vercel's Environment Variables) and is read with <code>process.env</code>. The server calls Gemini and returns only the questions. The key never leaves the server.</div>
+<ul>
+<li><code>.env</code> is listed in <code>.gitignore</code>, so it never goes to GitHub. <code>.env.example</code> is committed instead: same keys, fake values, so teammates know what to create.</li>
+<li>Make sure you never print the key in logs or error messages. The code logs only the model name and problem.</li>
+</ul>
+
+<h2 id="config">8. Config files</h2>
+<h3><code>package.json</code></h3>
+<table>
+<tr><th>Item</th><th>Meaning</th></tr>
+<tr><td><code>"type": "module"</code></td><td>Use modern <code>import ... from</code> syntax in Node files too (ES modules).</td></tr>
+<tr><td><code>scripts</code></td><td><code>dev</code> = Vite frontend, <code>server</code> = backend, <code>build</code> = production bundle, <code>check</code> = tests.</td></tr>
+<tr><td><code>express</code></td><td>Web server framework</td></tr>
+<tr><td><code>cors</code></td><td>Allow cross-origin calls</td></tr>
+<tr><td><code>multer</code></td><td>Parse uploads in Express</td></tr>
+<tr><td><code>busboy</code></td><td>Parse uploads on Vercel</td></tr>
+<tr><td><code>pdf-parse</code></td><td>PDF → text</td></tr>
+<tr><td><code>dotenv</code></td><td>Load <code>.env</code> into <code>process.env</code></td></tr>
+<tr><td><code>react, react-dom, react-router-dom, @reduxjs/toolkit, react-redux</code></td><td>The frontend libraries (teammates' areas)</td></tr>
+<tr><td>devDependencies: <code>vite</code>, <code>@vitejs/plugin-react</code></td><td>Only needed while building, not when running.</td></tr>
+</table>
+<h3><code>vite.config.js</code></h3>
+<p>Starts the dev site on port 5173 and defines the <strong>proxy</strong>: requests starting with <code>/api</code> are forwarded to <code>http://127.0.0.1:5001</code>. <code>changeOrigin: true</code> rewrites the Host header so the target accepts it.</p>
+<h3><code>.env.example</code></h3>
+<pre><code>PORT=5001
+GEMINI_API_KEY=your_gemini_api_key_here</code></pre>
+<p>Copy to <code>.env</code> and put the real key there.</p>
+
+<h2 id="test">9. Testing — <code>quizSlice.test.js</code> (my test) and the others</h2>
+<p><strong>What is a test?</strong> A small program that runs a piece of your code with a known input and checks that the output is what you expect. If someone later breaks the code, the test turns red. Think of it as a checklist the computer ticks for you.</p>
+
+<div class="box why"><b>Why do tests exist?</b>
+Without tests you find bugs by clicking around by hand, and you forget to re-check old features after changing something. With tests you type <code>npm test</code> and in under a second you know whether the important things still work.</div>
+
+<h3>The tools (installed with <code>npm i -D …</code>)</h3>
+<table>
+<tr><th>Tool</th><th>What it is</th></tr>
+<tr><td><strong>Vitest</strong></td><td>The test runner. It finds files ending in <code>.test.js</code>, runs them and prints pass/fail. Its commands (<code>describe</code>, <code>it</code>, <code>expect</code>) are the same as Jest's, and it works with Vite without extra setup.</td></tr>
+<tr><td><strong>jsdom</strong></td><td>A fake browser inside Node, so React components can be drawn during a test.</td></tr>
+<tr><td><strong>React Testing Library</strong></td><td>Draws a component and lets the test click it like a real user.</td></tr>
+</table>
+<p><code>npm test</code> runs <code>vitest run</code> (defined in <code>package.json</code>). The <code>test</code> block in <code>vite.config.js</code> turns on jsdom.</p>
+
+<h3>My test: <code>src/store/quizSlice.test.js</code> (14 lines)</h3>
+<p>First, what is being tested. <code>quizSlice.js</code> is Ansh's Redux code that stores the quiz. Its <code>submitQuiz</code> function counts how many answers are correct. This is the core of "score calculation", so it is the most valuable thing to test.</p>
+<pre><code>import { describe, it, expect } from 'vitest';
+import reducer, { startQuiz, submitQuiz } from './quizSlice';
+
+describe('quizSlice', () =&gt; {
+  it('submitQuiz counts only the correct answers', () =&gt; {
+    const questions = [
+      { question: 'Q1', options: ['A', 'B'], answer: 'A' },
+      { question: 'Q2', options: ['C', 'D'], answer: 'D' },
+    ];
+    let state = reducer(undefined, startQuiz(questions));
+    state = reducer(state, submitQuiz({ 0: 'A', 1: 'C' })); <span class="c">// Q1 right, Q2 wrong</span>
+    expect(state.score).toBe(1);
+  });
+});</code></pre>
+
+<h3>Line by line</h3>
+<table>
+<tr><th>Line</th><th>What it means</th></tr>
+<tr><td><code>import { describe, it, expect } from 'vitest'</code></td><td>Bring in the three test words.</td></tr>
+<tr><td><code>import reducer, { startQuiz, submitQuiz }</code></td><td>Bring in the code being tested. A <strong>reducer</strong> is a plain function: <code>(oldState, action) =&gt; newState</code>. <code>startQuiz</code> and <code>submitQuiz</code> are the two <strong>actions</strong> (instructions like "start with these questions" and "here are the user's answers").</td></tr>
+<tr><td><code>describe('quizSlice', …)</code></td><td>A label for a group of tests.</td></tr>
+<tr><td><code>it('submitQuiz counts only the correct answers', …)</code></td><td>One test. The text is a sentence saying what should happen.</td></tr>
+<tr><td><code>const questions = [...]</code></td><td>The <strong>setup</strong>: two small questions. The right answer to Q1 is <code>'A'</code>, to Q2 is <code>'D'</code>.</td></tr>
+<tr><td><code>reducer(undefined, startQuiz(questions))</code></td><td>Run the reducer with no previous state (<code>undefined</code> means "use the initial state") and the action "start a quiz with these questions". The result is a state holding the questions and a score of 0.</td></tr>
+<tr><td><code>reducer(state, submitQuiz({ 0: 'A', 1: 'C' }))</code></td><td>The <strong>action</strong>: submit the user's answers. The object means: question 0 → 'A' (correct), question 1 → 'C' (wrong, the answer is 'D').</td></tr>
+<tr><td><code>expect(state.score).toBe(1)</code></td><td>The <strong>check</strong>: after submitting, the score must be exactly 1. If it is anything else, the test fails.</td></tr>
+</table>
+
+<div class="box tip"><b>The pattern in every test: Arrange → Act → Assert</b>
+<ol><li><strong>Arrange</strong>: create the data (<code>questions</code>, the starting state).</li>
+<li><strong>Act</strong>: run the code (<code>submitQuiz</code>).</li>
+<li><strong>Assert</strong>: check the result (<code>expect(…).toBe(1)</code>).</li></ol></div>
+
+<h3>How the code being tested works (so you can explain both)</h3>
+<pre><code>submitQuiz: (state, action) =&gt; {
+  state.userAnswers = action.payload;
+  state.submitted = true;
+  state.score = state.questions.filter((q, index) =&gt; action.payload[index] === q.answer).length;
+}</code></pre>
+<ul>
+<li><code>action.payload</code> is the data sent with the action: here, the user's answers.</li>
+<li><code>.filter(...)</code> keeps only the questions where the user's answer equals the right answer. <code>.length</code> counts them. With our data: Q1 matches, Q2 doesn't, so the list has 1 item and the score is 1.</li>
+<li>Redux Toolkit lets you write <code>state.score = …</code> directly. Behind the scenes it makes a safe copy, so the old state isn't damaged. That is why the test can call <code>reducer(state, …)</code> again and again with no side effects.</li>
+</ul>
+
+<div class="box why"><b>Why test the reducer and not the whole page?</b>
+The reducer is a pure function: the same input always gives the same output, with no browser, no server and no clock. That makes it the easiest kind of test to write and the least likely to fail for a silly reason. It is a <strong>unit test</strong>: one small unit tested alone.</div>
+
+<h3>The other two test files (so you can answer if asked)</h3>
+<table>
+<tr><th>File</th><th>What it checks</th><th>Kind</th></tr>
+<tr><td><code>lib/generateQuiz.test.js</code></td><td>No file → status 400. API key empty → status 500. Both call the real function directly.</td><td>Unit</td></tr>
+<tr><td><code>src/components/QuestionCard.test.jsx</code></td><td>Draws the card, clicks "Paris", checks that <code>onSelect('Paris')</code> was called. <code>vi.fn()</code> is a fake function that remembers how it was called.</td><td>UI (user action on a component)</td></tr>
+<tr><td><code>src/data/quizHistory.check.js</code></td><td>The earlier check: streak and average maths, run with <code>npm run check</code>.</td><td>Unit</td></tr>
+</table>
+
+<h3>How to run and prove it works</h3>
+<pre><code>npm test</code></pre>
+<p>You should see <code>Tests 4 passed (4)</code>. <strong>Live demo for the examiner:</strong> in <code>quizSlice.js</code>, change <code>.length</code> at the end of the score line to <code>.length + 1</code>, run <code>npm test</code>, and show that the test now fails (it expected 1 but got 2). Then undo the change. That proves the test really checks something.</p>
+
+<h3>Viva questions about testing (click to reveal)</h3>
+<details><summary>What does your test check?</summary><div>That <code>submitQuiz</code> counts correctly: with two questions, one answered right and one wrong, the score must be 1.</div></details>
+<details><summary>Explain <code>describe</code>, <code>it</code> and <code>expect</code>.</summary><div><code>describe</code> groups tests under a name. <code>it</code> is one test, written as a sentence. <code>expect(value).toBe(x)</code> checks that the value equals x, and the test fails if it doesn't.</div></details>
+<details><summary>What is a reducer? What does <code>reducer(undefined, startQuiz(questions))</code> do?</summary><div>A reducer is a function that takes the old state and an action and returns the new state. Passing <code>undefined</code> as the old state makes it use the initial state; the <code>startQuiz</code> action then loads the questions into it.</div></details>
+<details><summary>Why did you use Vitest when the rubric says Jest?</summary><div>Vitest has the same <code>describe/it/expect</code> commands as Jest, so the tests look the same. It also works with Vite (our build tool) without extra setup, whereas Jest needs extra configuration for modern JavaScript and JSX.</div></details>
+<details><summary>What type of test is this?</summary><div>A unit test: it tests one small function alone. <code>QuestionCard.test.jsx</code> is a UI test. We don't have a full integration test yet.</div></details>
+<details><summary>Why do the tests need no internet or API key?</summary><div>They only call our own functions. The 400 and 500 backend tests stop before Gemini is ever called, so no network is used and nothing costs money.</div></details>
+<details><summary>What would you test next?</summary><div>That the question-filter in <code>generateQuiz</code> drops a question whose answer isn't in its options, and a full flow test where generating a quiz opens the quiz page.</div></details>
+<details><summary>What is the difference between a unit test and an integration test?</summary><div>A unit test checks one piece alone (the reducer). An integration test checks several pieces working together (for example the form, the fetch call and the redirect to the quiz page).</div></details>
+
+<p><strong>Be honest in the viva:</strong> we have 4 small tests, not a large suite. They cover score calculation, the backend's input guards and one component click. That is basic coverage, and we know what we would add next.</p>
+
+<h2 id="run">10. Running it and demo script</h2>
+<pre><code>cp .env.example .env     <span class="c"># then paste your real key into .env</span>
+npm install
+npm run server           <span class="c"># terminal 1: backend on 5001</span>
+npm run dev              <span class="c"># terminal 2: frontend on 5173</span></code></pre>
+<p><strong>60-second demo for the presentation (Component 1):</strong></p>
+<ol>
+<li>"This is the Generate page." Show the two modes.</li>
+<li>Upload a small PDF, choose 5 questions, Medium, focus topic "paging". Click generate; point at the spinner (loading state).</li>
+<li>Quiz appears (hand over to Ansh).</li>
+<li>Show the error handling: stop the server, click generate, show the friendly message. Or upload an oversize file.</li>
+<li>Open DevTools → Network: show the <code>POST /api/generate-quiz</code> request, its form data, and the JSON response. Point out: no key anywhere.</li>
+<li>Fallback: "Use Sample Quiz" works with no server, as a demo safety net.</li>
+</ol>
+
+<h2 id="mviva">11. Viva questions for Mudit (click to reveal)</h2>
+<details><summary>Walk me through what happens when you click "Generate Quiz".</summary><div>
+<code>handleSubmit</code> stops the form reload, builds a <code>FormData</code> with the file and settings, sets <code>loading</code>, and POSTs it with <code>fetch</code> to <code>/api/generate-quiz</code>. Vite's proxy (or Vercel) routes it to the backend. multer reads the file into memory; <code>generateQuiz</code> validates settings, extracts text (PDF) or base64 (image), builds a prompt, calls Gemini (trying fallback models), strips fences, parses JSON, keeps only valid MCQs and returns them. The frontend dispatches them to Redux and navigates to <code>/quiz</code>.</div></details>
+<details><summary>Why do you need a backend at all? Can't React call Gemini directly?</summary><div>
+It could, but the API key would be inside the JavaScript bundle that every visitor downloads, so anyone could steal it. The backend keeps the key private. It also lets us parse PDFs, validate input, and enforce size limits in a trusted place.</div></details>
+<details><summary>What is <code>FormData</code> and why not JSON?</summary><div>
+<code>FormData</code> builds a multipart request, the standard way to send files. JSON can only carry text; to put a file in JSON you would have to base64-encode it, making it ~33% bigger and slower.</div></details>
+<details><summary>What does multer do? Why <code>memoryStorage</code>?</summary><div>
+Multer is Express middleware that parses multipart uploads and gives <code>req.file</code> and <code>req.body</code>. <code>memoryStorage</code> holds the file as a Buffer in RAM, because we use it once and don't need it saved. The 15 MB limit keeps memory use bounded.</div></details>
+<details><summary>How does PDF parsing work in your code?</summary><div>
+<code>pdf-parse</code> takes the file buffer and returns an object whose <code>.text</code> is the extracted text. It is then placed inside the prompt. Limitation: a scanned PDF (just pictures of pages) has no text layer, so it returns almost nothing; for that case, upload it as an image.</div></details>
+<details><summary>Why return <code>{status, body}</code> instead of calling <code>res.json</code> inside <code>generateQuiz</code>?</summary><div>
+Because two different callers use it (Express and Vercel). Returning plain data keeps the logic independent of any web framework, so it's shared and easy to test.</div></details>
+<details><summary>What is the difference between 400, 413, 500 and 502 in your API?</summary><div>
+400: the client sent something wrong (no file). 413: file too large. 500: our own server problem (missing key, unexpected exception). 502: our server is fine but the upstream AI service failed or gave unusable output.</div></details>
+<details><summary>Why validate on the server when the frontend already validates?</summary><div>
+Frontend checks can be bypassed (curl, DevTools). Security and correctness must be enforced where the user cannot tamper with it. Frontend validation exists only for quick feedback.</div></details>
+<details><summary>What is prompt injection and what did you do about it?</summary><div>
+User-supplied text inside a prompt can try to override instructions ("ignore the above…"). Our free-text field is whitelisted/limited: whitespace flattened and 200 chars max, and numbers and difficulty are clamped or whitelisted. The study material itself is still user content, which is inherent to the feature; we mitigate by validating the <em>output</em> shape, so the worst case is poor questions, not a broken app.</div></details>
+<details><summary>Why do you try several Gemini models?</summary><div>
+Models can be rate-limited (429) or overloaded (503). Falling through to the next one makes the feature far more reliable. We stop early on non-retryable errors like a bad key.</div></details>
+<details><summary>Why validate the AI's output?</summary><div>
+AI output isn't guaranteed to follow the format. If a question's <code>answer</code> isn't one of its <code>options</code>, the score calculation can never mark it correct. We drop malformed items and return an error if none remain.</div></details>
+<details><summary>What is CORS and the Vite proxy?</summary><div>
+CORS is the browser's rule blocking a page from calling a different origin unless the server allows it. In dev, the proxy makes the browser see one origin by forwarding <code>/api</code> to port 5001; <code>cors()</code> on the server is the extra allowance.</div></details>
+<details><summary>What is <code>async/await</code>? What does <code>finally</code> do?</summary><div>
+<code>async</code> functions return a Promise; <code>await</code> pauses until a Promise resolves without blocking the browser. <code>finally</code> runs after try/catch no matter what, so we reset the loading flag.</div></details>
+<details><summary>How is your project deployed and why does refresh not 404?</summary><div>
+Frontend is built by Vite into static files; the backend is the Vercel function in <code>api/</code>. <code>vercel.json</code> rewrites every non-<code>/api</code> path to <code>index.html</code> so React Router can render the page on refresh. The key is set in Vercel's environment variables.</div></details>
+<details><summary>What would you improve?</summary><div>
+Add Jest tests for <code>generateQuiz</code> validation; move model names to an env var; add rate limiting per user; support large PDFs on Vercel by uploading to storage first; show progress for long generations.</div></details>
+
+<!-- ======================= TEAMMATES ======================= -->
+
+<h2 id="react">React in 10 minutes (needed to follow your teammates' parts)</h2>
+<div class="grid">
+<div class="card"><h4>Component</h4><p>A function that returns UI. <code>function Button(){ return &lt;button&gt;Hi&lt;/button&gt; }</code>. Pages and buttons are all components, which can be reused.</p></div>
+<div class="card"><h4>JSX</h4><p>HTML-looking syntax inside JavaScript. <code>{'{ }'}</code> lets you drop in any JS value: <code>&lt;h1&gt;Hello {'{name}'}&lt;/h1&gt;</code>. Use <code>className</code> not <code>class</code>.</p></div>
+<div class="card"><h4>Props</h4><p>Inputs from a parent to a child, read-only: <code>&lt;Button variant="primary"&gt;Go&lt;/Button&gt;</code>.</p></div>
+<div class="card"><h4>State: <code>useState</code></h4><p>Memory of a component. Changing it via the setter re-renders the screen.</p></div>
+<div class="card"><h4>Effect: <code>useEffect</code></h4><p>Run code <em>after</em> render, for things outside React (timers, event listeners). The returned cleanup function runs when the component leaves.</p></div>
+<div class="card"><h4>Lists: <code>.map()</code> + <code>key</code></h4><p>Turn an array into elements. <code>key</code> is a unique id so React knows which item is which when the list changes.</p></div>
+<div class="card"><h4><code>useRef</code> / <code>useMemo</code></h4><p>Ref: a handle to a DOM element that doesn't cause re-render (e.g. focus an input). Memo: remember a calculated value until its inputs change.</p></div>
+<div class="card"><h4>Router</h4><p>Maps URLs to components in the browser without reloading. <code>&lt;Outlet /&gt;</code> is where a child route draws inside its parent layout.</p></div>
+<div class="card"><h4>Context vs Redux</h4><p>Both share data without passing props through every level. Context is built into React and fits small values; Redux Toolkit is a store with defined actions, better for a bigger shared flow.</p></div>
+</div>
+
+<h2 id="shiv">Shiv — App structure + UI</h2>
+<p><b>Files:</b> <code>main.jsx</code>, <code>App.jsx</code>, <code>index.html</code>, <code>Layout.jsx</code>, <code>Navbar.jsx</code>, <code>Button.jsx</code>, <code>Home.jsx</code>, <code>About.jsx</code>, <code>NotFound.jsx</code>, <code>ThemeContext.jsx</code>, <code>UserContext.jsx</code>, <code>index.css</code></p>
+<ul>
+<li><b>Entry point (<code>main.jsx</code>):</b> mounts React into <code>#root</code> and wraps <code>&lt;App/&gt;</code> in the Redux <code>Provider</code> and the Exam, User and Theme providers. Anything inside can read that shared data. <code>StrictMode</code> adds extra development checks.</li>
+<li><b>Routing (<code>App.jsx</code>):</b> <code>BrowserRouter</code> + <code>Routes</code>. One parent route <code>/</code> renders <code>Layout</code>; every page is a child route drawn into Layout's <code>&lt;Outlet/&gt;</code>. Dynamic route <code>subjects/:subjectId</code>. Nested route <code>dashboard</code> with <code>index</code> and <code>stats</code>. Wildcard <code>*</code> = 404.</li>
+<li><b>Protected route:</b> <code>RequireQuiz</code> reads Redux; if no questions exist it returns <code>&lt;Navigate to="/generate" replace/&gt;</code>. Why: opening <code>/quiz</code> directly would crash on empty data.</li>
+<li><b>Code splitting:</b> <code>lazy(() =&gt; import('./pages/Home'))</code> + <code>&lt;Suspense fallback&gt;</code> in Layout. Each page becomes a separate file downloaded only when visited, so first load is faster.</li>
+<li><b>Layout:</b> navbar on top, <code>&lt;main&gt;</code> with the current page, a footer. Semantic HTML (<code>main</code>, <code>footer</code>, <code>nav</code>) helps accessibility.</li>
+<li><b>Navbar:</b> uses <code>useExams</code>, <code>useUser</code>, <code>useTheme</code> (custom hooks wrapping context), including the dark/light toggle.</li>
+<li><b>Button:</b> reusable component taking <code>variant</code> and spreading other props (<code>...props</code>: rest/spread).</li>
+<li><b>CSS (<code>index.css</code>):</b> CSS variables for colours, flexbox helper <code>.row</code>, grid helpers, mobile-first <code>@media (min-width: …)</code> queries.</li>
+</ul>
+<p><b>Rubric rows:</b> UI/CSS/responsive (8), routing + context (part of 10), code splitting (part of 7).</p>
+<details><summary>Likely viva question: Why Outlet?</summary><div>So the Navbar and footer are written once in <code>Layout</code>; each route only supplies its own page content inside the Outlet.</div></details>
+<details><summary>Likely viva question: Why wrap in providers in main.jsx?</summary><div>A provider makes its value available to every component inside it. Putting them at the root means any page can use them.</div></details>
+
+<h2 id="vaibhav">Vaibhav — Subject library + Exam calendar</h2>
+<p><b>Files:</b> <code>Subjects.jsx</code>, <code>SubjectDetail.jsx</code>, <code>subjectQuizzes.js</code>, <code>CalendarPage.jsx</code>, <code>ExamContext.jsx</code>, <code>useLocalStorage.js</code></p>
+<ul>
+<li><b>Built-in quizzes (<code>subjectQuizzes.js</code>):</b> plain JavaScript data: subjects with question arrays. No server needed.</li>
+<li><b>Subjects page:</b> <code>.map()</code> turns the subject array into cards; search box with <code>useMemo</code> so the filtered list is recomputed only when the search text changes.</li>
+<li><b>SubjectDetail:</b> route <code>/subjects/:subjectId</code>; <code>useParams()</code> reads the id from the URL, finds the subject, and "Start" runs <code>dispatch(startQuiz(...))</code> then navigates to <code>/quiz</code>.</li>
+<li><b>Calendar:</b> a controlled form with <code>validate()</code> (name ≥ 3 characters, date required and not in the past); <code>useRef</code> to refocus the title input after adding; exams displayed sorted by date.</li>
+<li><b>ExamContext (CRUD):</b> <code>addExam</code> (create), list (read), <code>deleteExam</code> (delete), shared with Navbar and Home via Context.</li>
+<li><b><code>useLocalStorage</code> (custom hook):</b> same shape as <code>useState</code>, but also saves to <code>localStorage</code> as JSON, so exam dates survive a refresh.</li>
+</ul>
+<p><b>Rubric rows:</b> dynamic routing, hooks (<code>useMemo</code>, <code>useRef</code>), controlled forms with validation (10).</p>
+<details><summary>Likely viva question: What is localStorage and why JSON.stringify?</summary><div>A small key-value store in the browser that persists after closing the tab. It stores only strings, so objects are converted with <code>JSON.stringify</code> and read back with <code>JSON.parse</code>.</div></details>
+<details><summary>Likely viva question: Why a custom hook?</summary><div>To reuse the "state + save to storage" logic anywhere without copy-pasting it.</div></details>
+
+<h2 id="ansh">Ansh — Quiz flow + Results + Dashboard</h2>
+<p><b>Files:</b> <code>Quiz.jsx</code>, <code>QuestionCard.jsx</code>, <code>Result.jsx</code>, <code>sampleQuiz.js</code>, <code>quizSlice.js</code>, <code>store.js</code>, <code>quizHistory.js</code>, <code>Dashboard.jsx</code></p>
+<ul>
+<li><b>Quiz.jsx:</b> reads <code>questions</code> from Redux. Local state: <code>current</code> (which question), <code>answers</code> (<code>{'{ index: chosenOption }'}</code>), <code>flagged</code>, <code>showConfirm</code>, <code>seconds</code>. A <code>useEffect</code> with <code>setInterval</code> runs the timer and is cleaned up with <code>clearInterval</code>; another effect closes the modal on Escape.</li>
+<li><b>QuestionCard:</b> shows one question and options; gets <code>selected</code> and <code>onSelect</code> as props (state lifted to Quiz).</li>
+<li><b>Submit:</b> <code>dispatch(submitQuiz(answers))</code> then <code>navigate('/result')</code>; the quiz is also recorded into history with <code>recordQuiz</code>.</li>
+<li><b>Redux Toolkit:</b> <code>createSlice</code> with <code>startQuiz</code> (reset everything with the new questions) and <code>submitQuiz</code> (store answers; <code>score = questions.filter((q,i) =&gt; answers[i] === q.answer).length</code>). <code>configureStore</code> in <code>store.js</code>. Pages read with <code>useSelector</code> and write with <code>useDispatch</code>.</li>
+<li><b>Result:</b> percentage = score ÷ total × 100, plus a review list showing your answer vs the correct one and the explanation.</li>
+<li><b>History/Dashboard:</b> <code>quizHistory.js</code> saves results by day and computes count, average percentage and streak (consecutive days). <code>Dashboard</code> uses nested routes (Profile and Stats tabs).</li>
+<li><b>Saved full results (new):</b> when a quiz is submitted, <code>Quiz.jsx</code> calls <code>recordQuiz(score, total, questions, answers)</code>. <code>addEntry()</code> in <code>quizHistory.js</code> adds it to the list in <code>localStorage</code> but keeps the questions and answers only for the <strong>latest 10</strong> quizzes; older ones keep just day, score and total, so the stats (count, average, streak) are never lost and storage stays small (about 5 MB per site). The Dashboard Stats tab reads <code>loadHistory()</code>, shows newest first, and each quiz opens with <code>&lt;details&gt;</code> to show every question, your answer and the correct answer. <code>quizHistory.check.js</code> tests <code>addEntry</code>. This is <strong>Ansh's area</strong> (quiz flow, history, dashboard), not the upload/backend part.</li>
+</ul>
+<p><b>Rubric rows:</b> state management with Redux Toolkit, hooks (<code>useEffect</code> cleanup), nested routes (10); the <code>check</code> test (7).</p>
+<details><summary>Likely viva question: Why Redux and not just props?</summary><div>The quiz is used by several pages (Generate, Subject detail, Quiz, Result, Home, Dashboard). Passing it as props through the router would be messy; Redux gives one shared store they all can read.</div></details>
+<details><summary>Likely viva question: Why is the score calculated in the reducer?</summary><div>One place, one rule. Pages just read <code>score</code>, so it can't be calculated differently in two places.</div></details>
+
+<h2 id="join">How all four parts connect</h2>
+<table>
+<tr><th>Moment</th><th>Who</th></tr>
+<tr><td>App starts, providers wrap everything, route chosen</td><td>Shiv</td></tr>
+<tr><td>Student picks a built-in subject quiz, <em>or</em> uploads notes</td><td>Vaibhav / Mudit</td></tr>
+<tr><td>Both end the same way: <code>dispatch(startQuiz(questions))</code></td><td>The shared handoff (Redux)</td></tr>
+<tr><td>Quiz taken, scored, reviewed, saved to history</td><td>Ansh</td></tr>
+</table>
+<p>The <strong>agreement between my part and Ansh's</strong> is the question shape: <code>{'{ question, options[], answer, explanation }'}</code>. My validation guarantees every question has it; his code relies on it.</p>
+
+<h2 id="rubric">Rubric map: who covers which marks</h2>
+<table>
+<tr><th>Rubric row (marks)</th><th>Where we show it</th></tr>
+<tr><td>UI, responsive CSS, core JS (8)</td><td>Shiv (<code>index.css</code>, layout, themes); everyone for ES6 (destructuring, spread, arrow functions, async/await, modules). Mine: async/await, <code>FormData</code>, template literals.</td></tr>
+<tr><td>React architecture, routing, state (10)</td><td>Shiv (routes, context, protected route); Vaibhav (dynamic route, forms, validation, <code>useRef/useMemo</code>); Ansh (Redux, <code>useEffect</code>); Mudit (controlled form, props).</td></tr>
+<tr><td>REST API + async (5)</td><td><strong>Mudit</strong>: <code>fetch</code>, loading/error/success/empty, status codes.</td></tr>
+<tr><td>Testing, quality, GitHub, deployment (7)</td><td><strong>Mudit</strong>: <code>npm test</code> (4 Vitest tests incl. <code>quizSlice.test.js</code>), <code>npm run check</code>, Vercel config, env vars. Shiv: lazy loading. Everyone: regular commits (check <code>git log</code> shows all four names).</td></tr>
+<tr><td>Individual viva (5)</td><td>Each person explains <em>their</em> files without reading from notes.</td></tr>
+</table>
+
+<h2 id="practice">Practice (try before you reveal)</h2>
+<details><summary>Q1. A user types "abc" for question count by editing the request manually. What number does the server use?</summary><div>5. <code>parseInt('abc')</code> is <code>NaN</code>, which is falsy, so <code>|| 5</code> applies; then it is clamped to 1–20.</div></details>
+<details><summary>Q2. What if they send 500?</summary><div>20. <code>Math.max(500,1)</code> is 500, and <code>Math.min(500,20)</code> is 20.</div></details>
+<details><summary>Q3. Gemini returns <code>429</code> for the first model. What happens?</summary><div>It's in <code>[429,500,503]</code>, so the loop doesn't break and tries the next model.</div></details>
+<details><summary>Q4. Gemini returns <code>403</code> (bad key). What happens?</summary><div>It is not in the retry list, so <code>break</code>: the loop stops and the user gets a 502 "AI service unavailable".</div></details>
+<details><summary>Q5. The AI returns 5 questions, one with <code>answer: "Paris"</code> but options <code>["Rome","Madrid"]</code>. What does the user get?</summary><div>4 questions: <code>options.includes(answer)</code> is false for the bad one, so it's filtered out.</div></details>
+<details><summary>Q6. You remove <code>finally { setLoading(false) }</code> and the server is down. What goes wrong?</summary><div>The catch shows the error, but <code>loading</code> stays true, so the button stays disabled and the spinner keeps spinning forever.</div></details>
+<details><summary>Q7. Why would <code>formData.append('File', ...)</code> (capital F) break?</summary><div>multer's <code>upload.single('file')</code> looks for the field named exactly <code>file</code>; with a different name it errors (400 "Could not read the uploaded file").</div></details>
+<details><summary>Q8. Challenge: add a "Number of options" setting (3 or 4). What files change?</summary><div>Hint: state + button group in <code>GenerateQuiz.jsx</code>, one more <code>formData.append</code>, a clamped/whitelisted read in <code>generateQuiz.js</code>, and the prompt text. Server-side validation is the part people forget.</div></details>
+
+<h2 id="honest">Honest limits (say these before the examiner finds them)</h2>
+<ul>
+<li>We have 4 small tests (Vitest, which is Jest-compatible): score calculation, two backend guards and one component click. There is no larger suite and no full integration test.</li>
+<li>The Gemini model names in <code>GEMINI_MODELS</code> are hard-coded (marked as a <code>shortcut:</code>). I did not verify they are all current; if every name fails the user sees a 502. Check Google's model list and update if needed.</li>
+<li>Scanned PDFs have no text layer; they return little text.</li>
+<li>Saved quiz results live in the browser (<code>localStorage</code>) only: they are per device and are lost if the user clears browsing data. Syncing across devices needs a database and logins.</li>
+<li>Vercel body limit (~4.5 MB) is smaller than the local 15 MB.</li>
+<li>No rate limiting or login: anyone with the deployed URL can spend your Gemini quota.</li>
+<li>The "pdf-parse retry" is a workaround for a known library quirk, not a fix.</li>
+</ul>
+<p class="lead" style="margin-top:40px">Last tip: open the real files next to this page and explain each one aloud, once, without looking. That is the viva.</p>
+</main>
+</div>
+</body>
+</html>

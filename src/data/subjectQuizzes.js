@@ -4,7 +4,7 @@
 export const subjectQuizzes = {
   python: {
     title: "Python Programming",
-    icon: "🐍",
+    icon: "terminal",
     category: "Programming Language",
     description: "Practice Data Structures, Functions, List Comprehensions, and Control Flow.",
     questions: [
@@ -43,7 +43,7 @@ export const subjectQuizzes = {
 
   fee: {
     title: "Frontend Engineering (FEE)",
-    icon: "⚡",
+    icon: "bolt",
     category: "Web Development",
     description: "Test HTML5 semantics, CSS Flexbox/Grid, ES6+ JavaScript, and React fundamentals.",
     questions: [
@@ -82,7 +82,7 @@ export const subjectQuizzes = {
 
   java: {
     title: "Java Programming",
-    icon: "☕",
+    icon: "coffee",
     category: "Object-Oriented Language",
     description: "Master OOP principles, Inheritance, Polymorphism, and JVM Memory Architecture.",
     questions: [
@@ -126,7 +126,7 @@ export const subjectQuizzes = {
 
   c: {
     title: "C Programming",
-    icon: "⚙️",
+    icon: "memory",
     category: "Low-Level System Language",
     description: "Practice Pointers, Dynamic Memory (malloc/free), Structs, and Compiler Directives.",
     questions: [
@@ -165,7 +165,7 @@ export const subjectQuizzes = {
 
   statistics: {
     title: "Statistics & Probability",
-    icon: "📊",
+    icon: "bar_chart",
     category: "Data Science & Mathematics",
     description: "Understand Mean, Median, Standard Deviation, Probability Distributions, and Hypothesis Testing.",
     questions: [

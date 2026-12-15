@@ -66,8 +66,8 @@ function Home() {
               multiple-choice quizzes with an explanation for every answer.
             </p>
             <div className="row" style={{ gap: '1rem' }}>
-              <Button variant="primary" className="btn-big" onClick={() => navigate('/generate')}>⚡ Generate a Quiz</Button>
-              <Button className="btn-big" onClick={() => navigate('/subjects')}>📚 Practice by Subject</Button>
+              <Button variant="primary" className="btn-big" onClick={() => navigate('/generate')}>Generate a Quiz</Button>
+              <Button className="btn-big" onClick={() => navigate('/subjects')}>Practice by Subject</Button>
             </div>
             <p className="muted small">
               <strong>{subjects.length} subjects</strong> with {questionCount} ready-made questions, plus quizzes from your own notes.
@@ -103,11 +103,11 @@ function Home() {
             </div>
             <p className="text-green small">
               {/* Conditional rendering with the ternary operator */}
-              {!demoPick ? 'Tap an answer' : demoPick === demoQuestion.answer ? '✅ Correct!' : `❌ Answer: ${demoQuestion.answer}`}
+              {!demoPick ? 'Tap an answer' : demoPick === demoQuestion.answer ? 'Correct!' : `Wrong. Answer: ${demoQuestion.answer}`}
             </p>
             <div className="row between small">
-              <span>🔥 {stats.streak}-day streak</span>
-              <span>🎯 {avgText} average</span>
+              <span>{stats.streak}-day streak</span>
+              <span>{avgText} average</span>
             </div>
           </div>
         </div>
@@ -234,7 +234,7 @@ function Home() {
         <h2 className="title">Ready to transform your study routine tonight?</h2>
         <p className="lead">Upload your own notes, or try the built-in sample quiz with no setup at all.</p>
         <div className="row center" style={{ gap: '1rem' }}>
-          <Button variant="primary" className="btn-big" onClick={() => navigate('/generate')}>⚡ Launch Instant Quiz Now</Button>
+          <Button variant="primary" className="btn-big" onClick={() => navigate('/generate')}>Launch Instant Quiz Now</Button>
           <Button className="btn-big" onClick={() => navigate('/subjects')}>Explore {subjects.length} Subjects</Button>
         </div>
       </section>

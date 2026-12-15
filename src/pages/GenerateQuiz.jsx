@@ -6,13 +6,13 @@ import FileUpload from '../components/FileUpload';
 import { sampleQuiz } from '../data/sampleQuiz';
 import { startQuiz } from '../store/quizSlice';
 
-const MAX_FILE_SIZE = 15 * 1024 * 1024; // 15MB, same limit as the server
+const MAX_FILE_SIZE = 4 * 1024 * 1024; // 4MB: Vercel rejects request bodies over ~4.5MB
 const MAX_TEXT = 15000;
 const COUNTS = [5, 10, 15, 20];
 const DIFFICULTIES = [
-  { id: 'easy', emoji: '🌱', name: 'Easy', sub: 'Warmup' },
-  { id: 'medium', emoji: '⚡', name: 'Medium', sub: 'Midterm' },
-  { id: 'hard', emoji: '🔥', name: 'Hard', sub: 'Boss Level' },
+  { id: 'easy', icon: 'eco', name: 'Easy', sub: 'Warmup' },
+  { id: 'medium', icon: 'bolt', name: 'Medium', sub: 'Midterm' },
+  { id: 'hard', icon: 'local_fire_department', name: 'Hard', sub: 'Boss Level' },
 ];
 const SAMPLE_TEXT =
   'Virtual memory gives each process the illusion of a large, contiguous address space. The OS maps virtual pages to physical frames using a page table. A page fault happens when a process touches a page that is not in RAM; the OS then loads it from disk. If every frame is busy, a replacement policy such as LRU or FIFO picks a victim page. Thrashing occurs when the working sets of running processes exceed available frames, so the system spends more time paging than executing.';
@@ -39,7 +39,7 @@ function GenerateQuiz() {
     if (!chosen) return;
     if (chosen.size > MAX_FILE_SIZE) {
       setFile(null);
-      setError('File is too large. Please upload a file under 15MB.');
+      setError('File is too large. Please upload a file under 4MB.');
     } else {
       setFile(chosen);
       setError('');
@@ -67,7 +67,7 @@ function GenerateQuiz() {
     setError('');
     try {
       const response = await fetch('/api/generate-quiz', { method: 'POST', body: formData });
-      const data = await response.json();
+      const data = await response.json().catch(() => ({})); // Vercel's 413 reply is plain text, not JSON
       if (response.ok && Array.isArray(data.questions)) {
         dispatch(startQuiz(data.questions));
         navigate('/quiz');
@@ -90,7 +90,7 @@ function GenerateQuiz() {
   return (
     <div className="stack-lg">
       <header className="card big stack-sm">
-        <span className="eyebrow">✨ PrepWise AI / Quiz Generator</span>
+        <span className="eyebrow">PrepWise AI / Quiz Generator</span>
         <h1 className="hero-title">AI Quiz Generator</h1>
         <p className="lead">Upload your lecture notes (PDF, image or text) or paste them, choose the question count, and let PrepWise AI write custom MCQs.</p>
       </header>
@@ -132,7 +132,7 @@ function GenerateQuiz() {
           )}
 
           <div className="card row">
-            <span className="circle lg">🧠</span>
+            <span className="circle lg"><span className="icon text-indigo">psychology</span></span>
             <div>
               <span className="eyebrow text-amber">Cognitive Science Principle</span>
               <h4 className="h3">The Testing Effect</h4>
@@ -151,7 +151,7 @@ function GenerateQuiz() {
             <span className="icon text-green" style={{ fontSize: 28 }}>tune</span>
           </div>
 
-          {error && <div className="alert" role="alert">⚠️ {error}</div>}
+          {error && <div className="alert" role="alert">{error}</div>}
 
           <div>
             <span className="label">Question Count</span>
@@ -169,7 +169,7 @@ function GenerateQuiz() {
             <div className="grid-3" style={{ gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.5rem' }}>
               {DIFFICULTIES.map((d) => (
                 <button key={d.id} type="button" aria-pressed={difficulty === d.id} className={`tile ${difficulty === d.id ? 'active' : ''}`} onClick={() => setDifficulty(d.id)}>
-                  <span style={{ fontSize: 20 }}>{d.emoji}</span>
+                  <span className="icon" style={{ fontSize: 20 }}>{d.icon}</span>
                   <strong>{d.name}</strong>
                   <span className="small muted">{d.sub}</span>
                 </button>
@@ -190,7 +190,7 @@ function GenerateQuiz() {
           </div>
 
           <Button type="submit" variant="primary" className="btn-big btn-block" disabled={loading}>
-            {loading ? <><span className="icon spin">progress_activity</span> Generating your quiz...</> : '🚀 Generate Quiz with AI'}
+            {loading ? <><span className="icon spin">progress_activity</span> Generating your quiz...</> : 'Generate Quiz with AI'}
           </Button>
           <Button className="btn-block" onClick={startSampleQuiz} disabled={loading}>Use Sample Quiz (Demo Mode)</Button>
           <p className="muted small text-center" aria-live="polite">

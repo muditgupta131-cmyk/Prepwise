@@ -23,7 +23,7 @@ function SubjectDetail() {
     <section className="card big stack">
       <div className="row between" style={{ gap: '1.5rem' }}>
         <div className="row" style={{ gap: '1rem' }}>
-          <span className="circle lg bg-amber">{subject.icon}</span>
+          <span className="circle lg bg-amber"><span className="icon">{subject.icon}</span></span>
           <div className="stack-sm">
             <span className="chip flat bg-indigo" style={{ alignSelf: 'flex-start' }}>{subject.category}</span>
             <h1 className="title">{subject.title}</h1>
@@ -31,7 +31,7 @@ function SubjectDetail() {
           </div>
         </div>
         <div className="row">
-          <Button variant="secondary" onClick={handleStart}>⚡ Start {subject.questions.length}-Question Practice</Button>
+          <Button variant="secondary" onClick={handleStart}>Start {subject.questions.length}-Question Practice</Button>
           <Link to="/subjects" className="btn">← Back to Library</Link>
         </div>
       </div>

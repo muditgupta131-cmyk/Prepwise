@@ -15,9 +15,18 @@ export function loadHistory() {
   }
 }
 
-export function recordQuiz(score, total) {
+const KEEP_DETAILS = 10; // only the latest quizzes keep their questions and answers, so localStorage stays small
+
+// Add one quiz to the list. Older entries drop their questions/answers but keep day, score, total for the stats.
+export function addEntry(list, entry, keep = KEEP_DETAILS) {
+  return [...list, entry].map((h, i, all) =>
+    i >= all.length - keep ? h : { day: h.day, score: h.score, total: h.total }
+  );
+}
+
+export function recordQuiz(score, total, questions = [], answers = {}) {
   if (!total) return;
-  const list = [...loadHistory(), { day: dayKey(), score, total }];
+  const list = addEntry(loadHistory(), { day: dayKey(), score, total, questions, answers });
   try {
     localStorage.setItem(KEY, JSON.stringify(list));
   } catch {

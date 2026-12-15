@@ -1,4 +1,4 @@
-# 🎓 Academic Group Project Presentation Document
+# Academic Group Project Presentation Document
 ## Project Title: **PrepWise - AI-Powered Study & Practice Quiz Generator**
 
 ---

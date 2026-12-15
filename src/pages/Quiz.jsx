@@ -49,7 +49,7 @@ function Quiz() {
 
   const handleSubmit = () => {
     dispatch(submitQuiz(answers)); // the score is calculated in the Redux reducer
-    recordQuiz(questions.filter((q, i) => answers[i] === q.answer).length, total);
+    recordQuiz(questions.filter((q, i) => answers[i] === q.answer).length, total, questions, answers);
     navigate('/result');
   };
 
@@ -128,10 +128,10 @@ function Quiz() {
               ))}
             </div>
             <div className="grid-2 small muted" style={{ gridTemplateColumns: '1fr 1fr', gap: '0.25rem' }}>
-              <span>🟢 Answered ({answeredCount})</span>
-              <span>🟣 Current (1)</span>
-              <span>🚩 Flagged ({flaggedCount})</span>
-              <span>⚪ Remaining ({remaining})</span>
+              <span>Answered ({answeredCount})</span>
+              <span>Current (1)</span>
+              <span>Flagged ({flaggedCount})</span>
+              <span>Remaining ({remaining})</span>
             </div>
           </div>
           <div className="card soft stack-sm text-center">

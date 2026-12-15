@@ -1,22 +1,22 @@
-# ⚡ PrepWise - AI-Powered Study & Quiz Generator
+# PrepWise - AI-Powered Study & Quiz Generator
 
 **PrepWise** is a modern, beginner-friendly React group project designed to help students convert lecture notes, PDF documents, and images into custom multiple-choice quizzes (MCQs) powered by Google's **Gemini AI**.
 
 ---
 
-## 🌟 Features
+## Features
 
-- **📄 Document & Image Upload**: Upload PDFs, PNG/JPG images of notes, or text files.
-- **🤖 AI MCQ Generation**: Uses Google Gemini 2.5 Flash model to generate accurate questions strictly from uploaded material.
-- **🔢 Custom Question Count**: Choose between 5, 10, or 15 questions.
-- **🎯 Interactive Quiz Interface**: Step-by-step 1-question view with real-time selection tracking.
-- **📊 Instant Score & Answer Review**: Displays final score, percentage, correct/incorrect badges, and detailed explanations.
-- **💡 Demo / Fallback Mode**: Test full quiz functionality offline without an active Gemini API key.
-- **📱 Fully Responsive**: Clean, mobile-friendly design built with plain CSS.
+- **Document & Image Upload**: Upload PDFs, PNG/JPG images of notes, or text files.
+- **AI MCQ Generation**: Uses Google Gemini 2.5 Flash model to generate accurate questions strictly from uploaded material.
+- **Custom Question Count**: Choose between 5, 10, or 15 questions.
+- **Interactive Quiz Interface**: Step-by-step 1-question view with real-time selection tracking.
+- **Instant Score & Answer Review**: Displays final score, percentage, correct/incorrect badges, and detailed explanations.
+- **Demo / Fallback Mode**: Test full quiz functionality offline without an active Gemini API key.
+- **Fully Responsive**: Clean, mobile-friendly design built with plain CSS.
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Frontend**: React 18, Vite, React Router DOM (v6), Plain CSS3
 - **Backend**: Node.js, Express, Multer, PDF-Parse
@@ -24,7 +24,7 @@
 
 ---
 
-## 🚀 Quick Setup & Running Guide
+## Quick Setup & Running Guide
 
 ### Step 1: Install Dependencies
 Open terminal in the project directory and run:
@@ -60,7 +60,7 @@ npm run dev
 
 ---
 
-## 📁 Project Folder Structure
+## Project Folder Structure
 
 ```text
 PrepWise/
@@ -92,7 +92,7 @@ PrepWise/
 
 ---
 
-## 💡 How the Application Works
+## How the Application Works
 
 1. **Upload**: User selects a file (PDF/Image/Text) on `/generate`.
 2. **Backend Processing**: `server.js` parses text from PDF or base64 image data.
@@ -102,7 +102,7 @@ PrepWise/
 
 ---
 
-## 🔮 Future Improvements
+## Future Improvements
 
 - Support multiple choice selection (select all that apply).
 - Add Jest + React Testing Library tests for the components.

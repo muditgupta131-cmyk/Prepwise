@@ -13,7 +13,7 @@ function Result() {
   return (
     <div className="stack-lg" style={{ maxWidth: '56rem', margin: '0 auto' }}>
       <header className="stack-sm text-center">
-        <span style={{ fontSize: 48 }}>🎉</span>
+        <span className="icon text-green" style={{ fontSize: 48 }}>celebration</span>
         <h1 className="title">Quiz Completed!</h1>
         <p className="muted">Here is a breakdown of your quiz performance.</p>
       </header>
@@ -39,16 +39,16 @@ function Result() {
               <h3 className="h3">{q.question}</h3>
               <p>Your answer: <strong className={isCorrect ? 'text-green' : 'text-red'}>{userAnswer || 'Not answered'}</strong></p>
               {!isCorrect && <p>Correct answer: <strong className="text-green">{q.answer}</strong></p>}
-              {q.explanation && <div className="well small">💡 {q.explanation}</div>}
+              {q.explanation && <div className="well small">Explanation: {q.explanation}</div>}
             </div>
           );
         })}
       </section>
 
       <div className="row center" style={{ gap: '1rem' }}>
-        <Button variant="primary" onClick={() => navigate('/subjects')}>Back to Subject Library 📚</Button>
-        <Button onClick={() => navigate('/quiz')}>Retake Quiz 🔄</Button>
-        <Button variant="secondary" onClick={() => navigate('/generate')}>Upload New Notes 📤</Button>
+        <Button variant="primary" onClick={() => navigate('/subjects')}>Back to Subject Library</Button>
+        <Button onClick={() => navigate('/quiz')}>Retake Quiz</Button>
+        <Button variant="secondary" onClick={() => navigate('/generate')}>Upload New Notes</Button>
       </div>
     </div>
   );

@@ -44,7 +44,7 @@ function CalendarPage() {
     <div className="stack-lg">
       <header className="stack-sm text-center">
         <span className="eyebrow">Study Planner</span>
-        <h1 className="title">📅 Upcoming Exams &amp; Test Dates</h1>
+        <h1 className="title">Upcoming Exams &amp; Test Dates</h1>
         <p className="muted">Keep track of your test dates and generate practice quizzes before exam day.</p>
       </header>
 
@@ -72,14 +72,14 @@ function CalendarPage() {
           />
           <Button type="submit" variant="primary">Add Exam +</Button>
         </div>
-        {(errors.title || errors.date) && <div className="alert" role="alert">⚠️ {errors.title || errors.date}</div>}
+        {(errors.title || errors.date) && <div className="alert" role="alert">{errors.title || errors.date}</div>}
       </form>
 
       <section className="grid-3">
         {sortedExams.map((exam) => (
           <div key={exam.id} className="card stack" style={{ borderTop: '5px solid var(--amber)' }}>
             <div className="row between">
-              <span className="chip flat bg-amber">📅 {exam.date}</span>
+              <span className="chip flat bg-amber">{exam.date}</span>
               <button className="icon-btn" onClick={() => deleteExam(exam.id)} aria-label={`Remove ${exam.title}`}>
                 <span className="icon">close</span>
               </button>

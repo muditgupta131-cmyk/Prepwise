@@ -35,7 +35,7 @@ function Subjects() {
         type="search"
         className="input"
         style={{ maxWidth: '36rem' }}
-        placeholder="🔍 Filter subjects or topics..."
+        placeholder="Filter subjects or topics..."
         aria-label="Search subjects"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
@@ -45,7 +45,7 @@ function Subjects() {
         {visible.map((s) => (
           <div key={s.key} className="card big hover stack">
             <div className="row">
-              <span className="circle lg bg-indigo">{s.icon}</span>
+              <span className="circle lg bg-indigo"><span className="icon">{s.icon}</span></span>
               <div>
                 <span className="eyebrow text-indigo">{s.category}</span>
                 <h2 className="subtitle">{s.title}</h2>
